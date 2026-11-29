@@ -136,4 +136,6 @@ Additional requirements: minimal section-jump navigation, prominent enquiry CTA,
 - The first hero section has a custom CSS override in the saved snapshot: minimum height is `100svh` (with `100vh` fallback), its content is vertically centered, and its background uses `background-attachment: fixed` for parallax on scroll.
 - The floating source-demo `Customize` and `Try Now` controls were removed from the snapshot. A transparent overlaid BH FARM header was added with the logo at `public/bhfarm-logo.svg`, Home/About/Services/Projects `#` links, and a Contact Us button; the mobile layout wraps the four links onto a second row.
 - The “Upcoming Events” heading in the Test-Page snapshot was changed to “Coming Soon!”.
+- The supplied Google Form is embedded near the bottom of Test-Page in a Contact Us section using the responder iframe URL, width 640px and height 1000px; the iframe width is responsive on smaller screens.
+- The captured page originally had a Content Security Policy restricting frames to `'self'`, which blocked the Google Forms iframe. Its `frame-src` now also allows `https://docs.google.com`; the Astro build succeeds. The preview still displayed a blocked frame afterward, so the form's published responder access should be checked in Google Forms (use “Anyone with the link” and confirm it is accepting responses).
 
