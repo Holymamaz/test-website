@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  lang: "th" | "en";
+  title: string;
+  description: string;
+  homeUrl: string;
+  languageUrl: string;
+  languageLabel: string;
+  navItems: { href: string; label: string }[];
+  navLabel: string;
+  contactLabel: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  homeUrl,
+  languageUrl,
+  languageLabel,
+  navItems,
+  navLabel,
+  contactLabel,
+} = Astro.props;
+const canonicalUrl = lang === "th" ? "https://sooksby.com/" : "https://sooksby.com/en/";
+const alternateUrl = lang === "th" ? "https://sooksby.com/en/" : "https://sooksby.com/";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f5ee" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === "th" ? "th-TH" : "en"} href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === "th" ? "en" : "th-TH"} href={alternateUrl} />
+    <link rel="alternate" hreflang="x-default" href="https://sooksby.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sooksby | BH FARM" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === "th" ? "th_TH" : "en_US"} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}</a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href={homeUrl} aria-label="Sooksby by BH FARM home">
+          <span class="brand-mark" aria-hidden="true">BH</span>
+          <span class="brand-name">SOOKSBY<span>BY BH FARM</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label={navLabel}>
+          {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <div class="header-actions">
+          <a class="button button-small button-outline header-cta" href="#contact">{contactLabel}</a>
+          <a class="language-switch" href={languageUrl} lang={lang === "th" ? "en" : "th"}>{languageLabel}</a>
+        </div>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>

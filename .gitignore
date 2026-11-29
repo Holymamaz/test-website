@@ -1,0 +1,16 @@
+# Installed packages and generated Astro files
+node_modules/
+dist/
+.astro/
+
+# Local deployment bundle
+sooksby-static-preview.zip
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Operating system files
+Thumbs.db
+.DS_Store

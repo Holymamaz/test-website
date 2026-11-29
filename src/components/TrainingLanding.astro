@@ -1,0 +1,435 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+interface Props {
+  lang: "th" | "en";
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  th: {
+    title: "อบรมการเลี้ยงปลาเชิงปฏิบัติ | Sooksby by BH FARM",
+    description: "เรียนรู้การวางแผน เตรียมบ่อ ดูแลคุณภาพน้ำ และระบบกรอง จากฟาร์มเลี้ยงปลาจริงกับ BH FARM",
+    home: "/",
+    languageUrl: "/en/",
+    languageLabel: "EN",
+    navLabel: "เมนูหลัก",
+    contactLabel: "สอบถามหลักสูตร",
+    nav: [
+      { href: "#why-bh-farm", label: "เรียนกับ BH FARM" },
+      { href: "#learning", label: "เนื้อหาที่เรียน" },
+      { href: "#course", label: "รายละเอียด" },
+    ],
+    eyebrow: "PRACTICAL AQUACULTURE · RAS TRAINING",
+    courseTag: "อบรมการเลี้ยงปลา ครั้งที่ 2",
+    headlineA: "เริ่มต้นเลี้ยงปลา",
+    headlineB: "เป็นอาชีพ",
+    heroText: "เรียนรู้การวางแผน เตรียมบ่อ เข้าใจระบบกรอง และดูแลปลา จากประสบการณ์ในฟาร์มที่ลงมือทำจริง",
+    heroDate: "เสาร์ที่ 19 ธันวาคม 2569",
+    quote: "เรียนรู้จากฟาร์มเลี้ยงปลาจริง เห็นระบบ เข้าใจกระบวนการ และได้ความรู้ที่นำไปปรับใช้กับธุรกิจเพาะเลี้ยงสัตว์น้ำของคุณได้",
+    explore: "สำรวจเนื้อหาหลักสูตร",
+    ask: "สอบถามรายละเอียด",
+    imageHero: "ภาพฟาร์มหรือการฝึกจริง · 2:1 ภาพกว้าง",
+    quickFacts: [
+      { label: "วันอบรม", value: "19 ธันวาคม 2569" },
+      { label: "เวลา", value: "10:00–15:00 น." },
+      { label: "ค่าอบรม", value: "1,200 บาท / คน" },
+      { label: "สถานที่", value: "เลาขวัญ · กาญจนบุรี" },
+    ],
+    sectionLabel: "เรียนรู้จากสถานที่จริง",
+    whyTitle: "เห็นระบบจริง\nเข้าใจการเลี้ยงปลาเป็นขั้นตอน",
+    whyText: "BH FARM เปิดฟาร์มเลี้ยงปลาให้ผู้สนใจได้เรียนรู้จากสภาพการทำงานจริง ตั้งแต่การเตรียมบ่อ ไปจนถึงการดูแลระบบและปลา ด้วยการอธิบายทีละขั้นและเปิดโอกาสให้สังเกตอุปกรณ์จริง",
+    whyPoints: [
+      { title: "ฟาร์มที่ลงมือทำจริง", text: "เรียนรู้ในฟาร์มเลี้ยงปลาที่ใช้งานระบบจริง ไม่ใช่เพียงภาพประกอบในห้องเรียน" },
+      { title: "ค่อย ๆ ทำความเข้าใจ", text: "เริ่มจากการวางแผนและเตรียมบ่อ แล้วต่อยอดไปสู่ระบบกรองและการดูแลปลา" },
+      { title: "ถามจากทีม BH FARM", text: "ชมระบบเลี้ยงปลาจริงและแลกเปลี่ยนคำถามกับทีมฟาร์ม" },
+    ],
+    whyImage: "ภาพบ่อเลี้ยงหรือระบบจริง · 4:3",
+    learningEyebrow: "COURSE CONTENT",
+    learningTitle: "สิ่งที่จะได้เรียนรู้",
+    learningIntro: "เนื้อหาตามหลักสูตรอบรมของ BH FARM เรียบเรียงเป็น 3 ช่วง เพื่อให้เห็นภาพตั้งแต่การเตรียมตัวจนถึงการดูแลระบบ",
+    modules: [
+      {
+        number: "01",
+        title: "วางแผนและเตรียมบ่อ",
+        items: ["วางแผนก่อนเริ่มเลี้ยงปลา", "เลือกขนาดบ่อและเตรียมบ่อ"],
+      },
+      {
+        number: "02",
+        title: "เข้าใจระบบและการดูแล",
+        items: ["ระบบเลี้ยงปลาและระบบกรอง", "การจัดการคุณภาพน้ำ", "การให้อาหารและจัดการของเสีย"],
+      },
+      {
+        number: "03",
+        title: "สังเกตปลาและดูฟาร์มจริง",
+        items: ["สังเกตพฤติกรรมและสัญญาณผิดปกติ", "ชมระบบเลี้ยงปลาจริงและถามตอบกับทีม BH FARM"],
+      },
+    ],
+    visitEyebrow: "ON-FARM LEARNING",
+    visitTitle: "บรรยากาศการเรียนรู้\nในฟาร์มจริง",
+    visitText: "ดูสถานที่และระบบที่ใช้ในการเรียนรู้จากภาพฟาร์มและกิจกรรมอบรมจริง ภาพทั้งหมดในหน้านี้เป็นพื้นที่ตัวอย่าง รอแทนที่ด้วยภาพจาก BH FARM",
+    gallery: [
+      { label: "ภาพระบบเลี้ยงปลา · 4:3", className: "gallery-large" },
+      { label: "ภาพอุปกรณ์หรือระบบกรอง · 4:3", className: "" },
+      { label: "ภาพกิจกรรมอบรม · 4:3", className: "" },
+    ],
+    audienceEyebrow: "WHO IT'S FOR",
+    audienceTitle: "หลักสูตรนี้เหมาะกับใคร",
+    audienceIntro: "ไม่ว่าคุณกำลังเริ่มต้นหรือมีประสบการณ์แล้ว เนื้อหาครอบคลุมพื้นฐานการวางแผน การเตรียมระบบ และการดูแลปลา",
+    audiences: [
+      { number: "01", title: "ผู้เริ่มต้น", text: "ผู้ที่อยากเรียนรู้ว่าจะเริ่มต้นเลี้ยงปลาอย่างไร" },
+      { number: "02", title: "ผู้ที่กำลังวางแผนทำฟาร์ม", text: "ผู้ที่กำลังเตรียมตัวสร้างธุรกิจเพาะเลี้ยงสัตว์น้ำ" },
+      { number: "03", title: "เกษตรกรผู้เลี้ยงปลา", text: "ผู้ที่ต้องการทำความเข้าใจระบบและการจัดการฟาร์ม" },
+      { number: "04", title: "ผู้สนใจและผู้ทำงานด้านประมง", text: "ผู้ที่สนใจเทคโนโลยี RAS และการประยุกต์ใช้ในการเลี้ยงปลา" },
+      { number: "05", title: "นักลงทุนและผู้ประกอบการ", text: "ผู้ที่กำลังศึกษาความเป็นไปได้ของธุรกิจเพาะเลี้ยงปลา" },
+    ],
+    courseEyebrow: "NEXT TRAINING",
+    courseTitle: "รายละเอียดหลักสูตร",
+    courseNameLabel: "หลักสูตร",
+    courseName: "เริ่มต้นเลี้ยงปลาเป็นอาชีพ · ครั้งที่ 2",
+    dateLabel: "วันอบรม",
+    dateValue: "วันเสาร์ที่ 19 ธันวาคม 2569",
+    timeLabel: "เวลา",
+    timeValue: "10:00–15:00 น.",
+    feeLabel: "ค่าอบรม",
+    feeValue: "1,200 บาท / คน",
+    venueLabel: "สถานที่",
+    venueName: "สวนนกฟาร์มม้า",
+    address: "123/1 ม.15 ต.เลาขวัญ อ.เลาขวัญ จ.กาญจนบุรี 71210",
+    durationNote: "ระยะเวลาตามกำหนดการ 5 ชั่วโมง",
+    availabilityNote: "สอบถามจำนวนที่นั่งว่างและขั้นตอนสมัครกับ BH FARM โดยตรง",
+    courseCta: "สอบถามที่นั่งและวิธีสมัคร",
+    contactEyebrow: "CONTACT BH FARM",
+    contactTitle: "พร้อมเริ่มต้นเรียนรู้\nการเลี้ยงปลาแล้วหรือยัง",
+    contactText: "ติดต่อ BH FARM เพื่อสอบถามรายละเอียดหลักสูตรและที่นั่งว่าง ทีมงานยินดีให้ข้อมูลเพิ่มเติม",
+    qrLabel: "พื้นที่สำหรับ QR ติดต่อ BH FARM · 1:1",
+    qrStatus: "พื้นที่ตัวอย่าง · รอ QR จริง",
+    scanText: "เมื่อได้รับ QR จริง ให้นำกล้องโทรศัพท์สแกนเพื่อสอบถามหลักสูตร",
+    lineLabel: "LINE",
+    lineValue: "@bhfarm",
+    phoneLabel: "โทรศัพท์",
+    phoneValue: "094 429 6915",
+    callCta: "โทรสอบถาม BH FARM",
+    footerText: "เรียนรู้การเลี้ยงปลาจากประสบการณ์ในฟาร์มจริง",
+    mobileCta: "โทรสอบถาม",
+  },
+  en: {
+    title: "Practical Fish Farming Course | Sooksby by BH FARM",
+    description: "Learn pond preparation, filtration, water quality and fish care at BH FARM’s operating aquaculture farm in Thailand.",
+    home: "/en/",
+    languageUrl: "/",
+    languageLabel: "TH",
+    navLabel: "Main navigation",
+    contactLabel: "Ask about the course",
+    nav: [
+      { href: "#why-bh-farm", label: "Why BH FARM" },
+      { href: "#learning", label: "What you’ll learn" },
+      { href: "#course", label: "Course details" },
+    ],
+    eyebrow: "PRACTICAL AQUACULTURE · RAS TRAINING",
+    courseTag: "Fish Farming Training · Session 2",
+    headlineA: "Start Fish Farming",
+    headlineB: "as a Profession",
+    heroText: "Learn planning, pond preparation, filtration systems and fish care through experience at a working farm.",
+    heroDate: "Saturday, 19 December 2026",
+    quote: "Learn from an actual operating fish farm. See the system, understand the process, and gain practical knowledge you can apply to your aquaculture business.",
+    explore: "Explore the course",
+    ask: "Ask a question",
+    imageHero: "Working farm or training photo · 2:1 wide",
+    quickFacts: [
+      { label: "Date", value: "19 December 2026" },
+      { label: "Time", value: "10:00 am–3:00 pm" },
+      { label: "Course fee", value: "THB 1,200 / person" },
+      { label: "Location", value: "Lao Khwan · Kanchanaburi" },
+    ],
+    sectionLabel: "Learn where the work happens",
+    whyTitle: "See the real system.\nUnderstand each step.",
+    whyText: "BH FARM welcomes people who want to learn at an operating fish farm. Follow the process from pond preparation to system and fish care, with step-by-step explanations and a chance to observe real equipment.",
+    whyPoints: [
+      { title: "An operating fish farm", text: "Learn in a working aquaculture environment, not only from classroom illustrations." },
+      { title: "A step-by-step approach", text: "Start with planning and pond preparation, then explore filtration and fish care." },
+      { title: "Ask the BH FARM team", text: "See the real fish-farming system and discuss your questions with the farm team." },
+    ],
+    whyImage: "Pond or operating system photo · 4:3",
+    learningEyebrow: "COURSE CONTENT",
+    learningTitle: "What you’ll learn",
+    learningIntro: "The topics below follow BH FARM’s course poster and are grouped into three stages, from preparation to day-to-day care.",
+    modules: [
+      {
+        number: "01",
+        title: "Plan and prepare the pond",
+        items: ["Planning before starting fish farming", "Choosing pond size and preparing the pond"],
+      },
+      {
+        number: "02",
+        title: "Understand the system and care routine",
+        items: ["Fish-farming and filtration systems", "Water quality management", "Feeding and waste management"],
+      },
+      {
+        number: "03",
+        title: "Observe fish and visit the farm",
+        items: ["Fish behavior and signs of abnormality", "See the real system and ask the BH FARM team questions"],
+      },
+    ],
+    visitEyebrow: "ON-FARM LEARNING",
+    visitTitle: "A learning experience\nat a real fish farm",
+    visitText: "Get a sense of the farm and learning environment through real facility and training photos. The image areas on this page are placeholders for BH FARM photographs.",
+    gallery: [
+      { label: "Fish-farming system photo · 4:3", className: "gallery-large" },
+      { label: "Equipment or filtration photo · 4:3", className: "" },
+      { label: "Training activity photo · 4:3", className: "" },
+    ],
+    audienceEyebrow: "WHO IT'S FOR",
+    audienceTitle: "Who should attend?",
+    audienceIntro: "Whether you are new to fish farming or already have experience, the course covers planning, system preparation and fish care.",
+    audiences: [
+      { number: "01", title: "Beginners", text: "People who want to understand how to get started with fish farming." },
+      { number: "02", title: "Aspiring fish farmers", text: "People preparing to establish an aquaculture business." },
+      { number: "03", title: "Existing fish farmers", text: "Operators interested in understanding farming systems and management." },
+      { number: "04", title: "Aquaculture enthusiasts and professionals", text: "People interested in RAS technology and its use in fish farming." },
+      { number: "05", title: "Investors and entrepreneurs", text: "People exploring opportunities in aquaculture businesses." },
+    ],
+    courseEyebrow: "NEXT TRAINING",
+    courseTitle: "Course details",
+    courseNameLabel: "Course",
+    courseName: "Start Fish Farming as a Profession · Session 2",
+    dateLabel: "Date",
+    dateValue: "Saturday, 19 December 2026",
+    timeLabel: "Time",
+    timeValue: "10:00 am–3:00 pm",
+    feeLabel: "Course fee",
+    feeValue: "THB 1,200 / person",
+    venueLabel: "Location",
+    venueName: "สวนนกฟาร์มม้า",
+    address: "123/1 Moo 15, Lao Khwan, Lao Khwan District, Kanchanaburi 71210, Thailand",
+    durationNote: "Scheduled time: 5 hours",
+    availabilityNote: "Contact BH FARM to ask about seat availability and registration.",
+    courseCta: "Ask about seats and registration",
+    contactEyebrow: "CONTACT BH FARM",
+    contactTitle: "Ready to start learning\nabout fish farming?",
+    contactText: "Contact BH FARM to ask about the course and available places. The team will be happy to share more information.",
+    qrLabel: "BH FARM contact QR area · 1:1",
+    qrStatus: "Placeholder · real QR to come",
+    scanText: "When the real QR is added, scan it with your phone camera to ask about the course.",
+    lineLabel: "LINE",
+    lineValue: "@bhfarm",
+    phoneLabel: "Phone",
+    phoneValue: "+66 94 429 6915",
+    callCta: "Call BH FARM",
+    footerText: "Learn fish farming from real farm experience.",
+    mobileCta: "Call BH FARM",
+  },
+} as const;
+
+const c = copy[lang];
+---
+
+<SiteLayout
+  lang={lang}
+  title={c.title}
+  description={c.description}
+  homeUrl={c.home}
+  languageUrl={c.languageUrl}
+  languageLabel={c.languageLabel}
+  navItems={c.nav}
+  navLabel={c.navLabel}
+  contactLabel={c.contactLabel}
+>
+  <main id="main-content">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>{c.eyebrow}</p>
+        <p class="course-tag">{c.courseTag}</p>
+        <h1 id="hero-title">{c.headlineA}<br /><span>{c.headlineB}</span></h1>
+        <p class="hero-description">{c.heroText}</p>
+        <div class="hero-date"><span class="date-icon" aria-hidden="true">↗</span><span>{c.heroDate}</span></div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#learning">{c.explore}<span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#contact">{c.ask}<span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note">BH FARM · Kanchanaburi, Thailand</p>
+      </div>
+      <div class="media-placeholder hero-media" role="img" aria-label={c.imageHero}>
+        <span class="media-corner media-corner-top">BH FARM · FIELD NOTES</span>
+        <span class="media-art" aria-hidden="true">
+          <span class="water-line water-line-one"></span>
+          <span class="water-line water-line-two"></span>
+          <span class="tank-shape tank-one"></span>
+          <span class="tank-shape tank-two"></span>
+          <span class="pipe-shape"></span>
+          <span class="leaf-shape leaf-one"></span>
+          <span class="leaf-shape leaf-two"></span>
+        </span>
+        <span class="media-label"><span class="media-label-dot"></span>{c.imageHero}</span>
+      </div>
+    </section>
+
+    <div class="facts-band" aria-label={lang === "th" ? "ข้อมูลหลักสูตรโดยย่อ" : "Course at a glance"}>
+      <div class="facts-grid wrap">
+        {c.quickFacts.map((fact, index) => (
+          <div class="fact-item">
+            <span class="fact-index">0{index + 1}</span>
+            <div><span class="fact-label">{fact.label}</span><strong>{fact.value}</strong></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <aside class="belief-band" aria-label={lang === "th" ? "แนวทางการเรียนรู้ของ BH FARM" : "BH FARM training approach"}>
+      <div class="belief-inner wrap">
+        <span class="belief-quote-mark" aria-hidden="true">“</span>
+        <blockquote>{c.quote}<cite>— BH FARM · PRACTICAL AQUACULTURE</cite></blockquote>
+      </div>
+    </aside>
+
+    <section id="why-bh-farm" class="section section-why wrap" aria-labelledby="why-title">
+      <div class="why-image-column">
+        <div class="media-placeholder why-media" role="img" aria-label={c.whyImage}>
+          <span class="media-art" aria-hidden="true">
+            <span class="tank-shape tank-one"></span><span class="tank-shape tank-two"></span>
+            <span class="pipe-shape"></span><span class="leaf-shape leaf-one"></span>
+          </span>
+          <span class="media-label"><span class="media-label-dot"></span>{c.whyImage}</span>
+        </div>
+        <div class="image-caption"><span class="caption-rule"></span><span>{lang === "th" ? "เรียนรู้จากฟาร์มที่เปิดใช้งานจริง" : "Learning at an operating farm"}</span></div>
+      </div>
+      <div class="why-content">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>{c.sectionLabel}</p>
+        <h2 id="why-title">{c.whyTitle.split("\n").map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
+        <p class="section-lead">{c.whyText}</p>
+        <div class="benefit-list">
+          {c.whyPoints.map((point, index) => (
+            <article class="benefit-item">
+              <span class="benefit-number">0{index + 1}</span>
+              <div><h3>{point.title}</h3><p>{point.text}</p></div>
+            </article>
+          ))}
+        </div>
+        <a class="text-link" href="#learning">{lang === "th" ? "ดูสิ่งที่จะได้เรียนรู้" : "See what you’ll learn"}<span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="learning" class="section learning-section" aria-labelledby="learning-title">
+      <div class="wrap">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>{c.learningEyebrow}</p>
+            <h2 id="learning-title">{c.learningTitle}</h2>
+          </div>
+          <p class="section-intro">{c.learningIntro}</p>
+        </div>
+        <div class="module-grid">
+          {c.modules.map((module) => (
+            <article class="module-card">
+              <span class="module-number">{module.number}</span>
+              <h3>{module.title}</h3>
+              <ul>{module.items.map((item) => <li>{item}</li>)}</ul>
+              <span class="module-bottom-line" aria-hidden="true"></span>
+            </article>
+          ))}
+        </div>
+        <div class="section-cta-row">
+          <p>{lang === "th" ? "ทุกหัวข้ออ้างอิงจากรายละเอียดหลักสูตรที่ BH FARM ให้ไว้" : "Topics are based on the course details provided by BH FARM."}</p>
+          <a class="text-link" href="#course">{lang === "th" ? "ดูวันและค่าอบรม" : "View date and fee"}<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section farm-section wrap" aria-labelledby="farm-title">
+      <div class="farm-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{c.visitEyebrow}</p>
+          <h2 id="farm-title">{c.visitTitle.split("\n").map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
+        </div>
+        <div class="farm-copy"><p class="section-lead">{c.visitText}</p><span class="photo-note">{lang === "th" ? "ภาพตัวอย่าง · เปลี่ยนเป็นภาพจริงก่อนเผยแพร่" : "Image placeholders · replace with real photos before launch"}</span></div>
+      </div>
+      <div class="gallery-grid">
+        {c.gallery.map((photo, index) => (
+          <div class={`media-placeholder gallery-media ${photo.className}`} role="img" aria-label={photo.label}>
+            <span class="media-art" aria-hidden="true">
+              <span class="tank-shape tank-one"></span><span class="tank-shape tank-two"></span>
+              <span class="pipe-shape"></span><span class={`leaf-shape leaf-${index % 2 ? "two" : "one"}`}></span>
+            </span>
+            <span class="media-label"><span class="media-label-dot"></span>{photo.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="image-caption gallery-caption"><span class="caption-rule"></span><span>{lang === "th" ? "ฟาร์มจริง · อุปกรณ์จริง · การเรียนรู้จากประสบการณ์" : "Real farm · real equipment · learning through experience"}</span></div>
+    </section>
+
+    <section class="section audience-section" aria-labelledby="audience-title">
+      <div class="wrap">
+        <div class="section-heading audience-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{c.audienceEyebrow}</p>
+          <h2 id="audience-title">{c.audienceTitle}</h2>
+          <p class="section-intro">{c.audienceIntro}</p>
+        </div>
+        <div class="audience-grid">
+          {c.audiences.map((audience) => (
+            <article class="audience-card">
+              <span class="audience-number">{audience.number}</span>
+              <h3>{audience.title}</h3>
+              <p>{audience.text}</p>
+              <span class="audience-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+        <div class="mid-cta"><span>{lang === "th" ? "อยากรู้ว่าหลักสูตรเหมาะกับคุณหรือไม่" : "Wondering if this course is right for you?"}</span><a class="text-link" href="#contact">{c.ask}<span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section id="course" class="section course-section wrap" aria-labelledby="course-title">
+      <div class="course-intro">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>{c.courseEyebrow}</p>
+        <h2 id="course-title">{c.courseTitle}</h2>
+        <p class="course-name">{c.courseName}</p>
+        <p class="course-availability">{c.availabilityNote}</p>
+      </div>
+      <div class="course-card">
+        <div class="course-card-top"><span>{lang === "th" ? "หลักสูตรอบรม" : "TRAINING COURSE"}</span><span class="course-session">02 / BH FARM</span></div>
+        <dl class="course-details">
+          <div class="detail-row"><dt>{c.dateLabel}</dt><dd>{c.dateValue}</dd></div>
+          <div class="detail-row"><dt>{c.timeLabel}</dt><dd>{c.timeValue}<small>{c.durationNote}</small></dd></div>
+          <div class="detail-row"><dt>{c.feeLabel}</dt><dd class="fee-value">{c.feeValue}</dd></div>
+          <div class="detail-row detail-location"><dt>{c.venueLabel}</dt><dd><strong>{c.venueName}</strong><span>{c.address}</span></dd></div>
+        </dl>
+        <a class="button button-primary course-button" href="#contact">{c.courseCta}<span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="contact-inner wrap">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>{c.contactEyebrow}</p>
+          <h2 id="contact-title">{c.contactTitle.split("\n").map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
+          <p class="contact-description">{c.contactText}</p>
+          <a class="button button-light" href="tel:+66944296915">{c.callCta}<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-methods">
+          <div class="qr-placeholder" role="img" aria-label={c.qrLabel}>
+            <div class="qr-placeholder-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+            <strong>{c.qrStatus}</strong>
+            <span class="qr-ratio">1:1 · {lang === "th" ? "สี่เหลี่ยมจัตุรัส" : "square"}</span>
+          </div>
+          <p class="scan-instruction">{c.scanText}</p>
+          <div class="contact-detail"><span>{c.lineLabel}</span><strong>{c.lineValue}</strong></div>
+          <a class="contact-detail phone-detail" href="tel:+66944296915"><span>{c.phoneLabel}</span><strong>{c.phoneValue}<i aria-hidden="true">↗</i></strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href={c.home} aria-label="Sooksby by BH FARM home">
+        <span class="brand-mark" aria-hidden="true">BH</span>
+        <span class="brand-name">SOOKSBY<span>BY BH FARM</span></span>
+      </a>
+      <p>{c.footerText}</p>
+      <span class="footer-location">Lao Khwan · Kanchanaburi · Thailand</span>
+    </div>
+  </footer>
+
+  <a class="mobile-contact-bar" href="tel:+66944296915"><span>{c.mobileCta}</span><strong>094 429 6915</strong><i aria-hidden="true">↗</i></a>
+</SiteLayout>
