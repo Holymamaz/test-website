@@ -225,9 +225,7 @@ h1, h2, h3, p { margin-top: 0; }
   .brand-mark { width: 37px; height: 48px; }
   .brand-name { font-size: 13px; }
   .brand-name span { font-size: 7px; }
-  .desktop-nav { display: flex; gap: 0; margin-left: auto; }
-  .desktop-nav a:not(:last-child) { display: none; }
-  .desktop-nav a:last-child { display: inline-flex; font-size: 10px; white-space: nowrap; }
+  .desktop-nav { display: none; }
   .header-actions { gap: 0; }
   .language-switch { padding-left: 12px; font-size: 11px; }
   .hero-section { grid-template-columns: 1fr; gap: 30px; padding-block: 48px 43px; }
