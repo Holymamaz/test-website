@@ -135,4 +135,5 @@ Additional requirements: minimal section-jump navigation, prominent enquiry CTA,
 - The captured HTML contains embedded fonts/images and no non-empty executable inline JavaScript; its only non-empty script is JSON-LD structured data.
 - The first hero section has a custom CSS override in the saved snapshot: minimum height is `100svh` (with `100vh` fallback), its content is vertically centered, and its background uses `background-attachment: fixed` for parallax on scroll.
 - The floating source-demo `Customize` and `Try Now` controls were removed from the snapshot. A transparent overlaid BH FARM header was added with the logo at `public/bhfarm-logo.svg`, Home/About/Services/Projects `#` links, and a Contact Us button; the mobile layout wraps the four links onto a second row.
+- The “Upcoming Events” heading in the Test-Page snapshot was changed to “Coming Soon!”.
 

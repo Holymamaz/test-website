@@ -274,7 +274,7 @@
  <div class="elementor-element elementor-element-40552d9 e-con-full e-flex e-con e-child" data-id=40552d9 data-element_type=container data-e-type=container>
  <div class="elementor-element elementor-element-2fa8427 elementor-widget elementor-widget-heading" data-id=2fa8427 data-element_type=widget data-e-type=widget data-widget_type=heading.default>
  <div class=elementor-widget-container>
- <h2 class="elementor-heading-title elementor-size-default">Upcoming Events</h2> </div>
+ <h2 class="elementor-heading-title elementor-size-default">Coming Soon!</h2> </div>
  </div>
  <div class="elementor-element elementor-element-e9a8110 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id=e9a8110 data-element_type=widget data-e-type=widget data-widget_type=divider.default>
  <div class=elementor-widget-container>
