@@ -60,6 +60,7 @@ These tools are available in the user's local environment.
 - The initial Hello test page has been replaced with the Sooksby.com training landing page in Thai at `/` and English at `/en/`.
 - The user installed project dependencies and ran the Astro dev server locally; npm commands in PowerShell may need the `.cmd` suffix (for example, `npm.cmd run dev`) because PowerShell blocks `npm.ps1` under the current execution policy.
 - Static build completed successfully and generated `dist/index.html`, `dist/en/index.html`, and bundled CSS in `dist/_astro/`.
+- The latest static build also bundles `assets/BHFARM New Logo.svg`; the official logo now appears in the shared header and footer.
 - A deployable archive, `sooksby-static-preview.zip`, was prepared from the contents of `dist` for the user's Plesk upload test. It contains static site output only.
 
 ## Sooksby.com training landing page brief
@@ -85,6 +86,7 @@ These tools are available in the user's local environment.
 
 ### Other supplied promotional material
 
+- `assets/BHFARM New Logo.svg` is the user's official BH FARM logo and is used in the header and footer.
 - `assets/อบรมเลี้ยงปลา - Horizontal.mp4` is present (about 46.8 MB). Its visual contents have not yet been reviewed.
 - `assets/gemini-code-1795790578163.txt` is a transcript for the earlier seminar promoted for 21 November 2026. It discusses planning, fish choice, costs, system preparation, water quality, feeding, filtration, equipment, and fish observation. Treat its date and registration messaging as old; do not present it as the 19 December event.
 - `assets/อบรม Poster 19 ธ.ค. 2569.jpg` is the poster used for the current event details above.

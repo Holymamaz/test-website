@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import bhFarmLogo from "../../assets/BHFARM New Logo.svg";
 
 interface Props {
   lang: "th" | "en";
@@ -52,8 +53,7 @@ const alternateUrl = lang === "th" ? "https://sooksby.com/en/" : "https://sooksb
     <header class="site-header">
       <div class="header-inner wrap">
         <a class="brand" href={homeUrl} aria-label="Sooksby by BH FARM home">
-          <span class="brand-mark" aria-hidden="true">BH</span>
-          <span class="brand-name">SOOKSBY<span>BY BH FARM</span></span>
+          <span class="brand-mark"><img src={bhFarmLogo.src} alt="BH FARM" /></span>
         </a>
         <nav class="desktop-nav" aria-label={navLabel}>
           {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
