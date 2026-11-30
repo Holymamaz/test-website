@@ -100,14 +100,23 @@ const courseHeader = `
     padding: 0 26px;
     border-radius: 999px;
     background: var(--btn-primary-bg);
-    color: #fff;
+    color: var(--btn-primary-text) !important;
     font-size: clamp(15px, 1.15vw, 18px);
     font-weight: 700;
     line-height: 1.25;
     white-space: nowrap;
     box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
   }
-  .bhfarm-course-nav__booking:hover { background: var(--btn-primary-hover); }
+  .bhfarm-course-menu__panel .bhfarm-course-menu__booking { color: var(--btn-primary-text) !important; }
+  .bhfarm-course-nav__booking:hover,
+  .bhfarm-course-nav__booking:focus,
+  .bhfarm-course-nav__booking:active,
+  .bhfarm-course-menu__panel .bhfarm-course-menu__booking:hover,
+  .bhfarm-course-menu__panel .bhfarm-course-menu__booking:focus,
+  .bhfarm-course-menu__panel .bhfarm-course-menu__booking:active {
+    background: var(--btn-primary-hover);
+    color: var(--btn-primary-text) !important;
+  }
   .bhfarm-course-header__contact {
     display: inline-flex;
     align-items: center;
