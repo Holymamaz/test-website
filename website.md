@@ -55,6 +55,9 @@ These tools are available in the user's local environment.
 
 ## Status and next steps
 
+- Current redesign direction (2026-11-30): build the aquaculture course landing page for the user's Astro subdomain, specified as `course.bp-farm.com`; verify this spelling against the primary `bh-farm.com` domain before deployment.
+- The user no longer wants the `/test-page/` route. The root page is being rebuilt from the supplied `replicate-web/Home - Outdoor Adventure.html` reference, initially preserving its appearance and English demo copy/links for gradual revision. The reference is copied into `src/content/course-landing-reference.html.txt`; the prior root page remains recoverable from Git history.
+- Work is on the existing `main` branch because the workspace does not permit writing Git refs. The code changes remain local and uncommitted.
 - Environment inspection and initial architecture recommendation are complete.
 - Confirm the installed tools from the user's reported versions; no installation was performed by Codex.
 - The initial Hello test page has been replaced with the Sooksby.com training landing page in Thai at `/` and English at `/en/`.
@@ -129,11 +132,15 @@ Additional requirements: minimal section-jump navigation, prominent enquiry CTA,
 
 ### Test-Page reference snapshot
 
+This was the prior experiment and is superseded by the course landing page redesign above. The route file has been removed; the old snapshot and its source material are retained for reference.
+
 - Added a navigation link labeled Test-Page to the shared Thai and English training landing page headers; it points to /test-page/.
 - The route is implemented by `src/pages/test-page/index.astro`, which outputs the saved snapshot HTML at `/test-page/`.
 - The snapshot is saved in `src/content/test-page-snapshot.html.txt`, copied from the user-provided `replicate-web/Home - Outdoor Adventure (11_29_2026 4：44：06 PM).html`.
 - The captured HTML contains embedded fonts/images and no non-empty executable inline JavaScript; its only non-empty script is JSON-LD structured data.
 - The first hero section has a custom CSS override in the saved snapshot: minimum height is `100svh` (with `100vh` fallback), its content is vertically centered, and its background uses `background-attachment: fixed` for parallax on scroll.
+- The Test-Page hero now rotates through three temporary illustrated SVG landscape placeholders every five seconds, with a visible pause/play control. It starts paused when the visitor's system requests reduced motion; otherwise it starts automatically.
+- The temporary hero images are `public/test-page/hero-dummy-01.svg`, `hero-dummy-02.svg`, and `hero-dummy-03.svg`. Replace these with optimized user-supplied hero photos later.
 - The floating source-demo `Customize` and `Try Now` controls were removed from the snapshot. A transparent overlaid BH FARM header was added with the logo at `public/bhfarm-logo.svg`, Home/About/Services/Projects `#` links, and a Contact Us button; the mobile layout wraps the four links onto a second row.
 - The “Upcoming Events” heading in the Test-Page snapshot was changed to “Coming Soon!”.
 - The supplied Google Form is embedded near the bottom of Test-Page in a Contact Us section using the responder iframe URL, width 640px and height 1000px; the iframe width is responsive on smaller screens.
