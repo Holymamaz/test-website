@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" fill="none">
+  <defs><linearGradient id="bg" x1="35" y1="25" x2="690" y2="425" gradientUnits="userSpaceOnUse"><stop stop-color="#E8F4F5"/><stop offset="1" stop-color="#D8EBE9"/></linearGradient><linearGradient id="drop" x1="282" y1="98" x2="438" y2="311" gradientUnits="userSpaceOnUse"><stop stop-color="#2A9D8F"/><stop offset="1" stop-color="#155E85"/></linearGradient></defs>
+  <rect width="720" height="450" fill="url(#bg)"/><circle cx="586" cy="93" r="110" fill="white" fill-opacity=".35"/><path d="M0 365c132-50 177 45 298 0s219-34 422 8v77H0z" fill="#0F766E" fill-opacity=".11"/>
+  <path d="M359 73c-44 64-88 106-88 161a88 88 0 1 0 176 0c0-55-44-97-88-161z" fill="url(#drop)"/><path d="M324 235c4 19 20 32 39 35" stroke="white" stroke-opacity=".8" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="500" cy="177" r="56" fill="white" fill-opacity=".93"/><path d="M500 140v37l24 15" stroke="#0B3558" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M465 214a48 48 0 0 0 70 0" stroke="#0F766E" stroke-width="7" stroke-linecap="round"/>
+  <rect x="173" y="145" width="80" height="80" rx="20" fill="#B5D96C"/><text x="213" y="194" fill="#0B3558" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">pH</text>
+</svg>

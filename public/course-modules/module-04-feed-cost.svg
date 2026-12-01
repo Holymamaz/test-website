@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" fill="none">
+  <defs><linearGradient id="bg" x1="25" y1="20" x2="690" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF3EC"/><stop offset="1" stop-color="#F1F5E9"/></linearGradient></defs>
+  <rect width="720" height="450" fill="url(#bg)"/><circle cx="105" cy="354" r="100" fill="#B5D96C" fill-opacity=".22"/><path d="M0 386c149-50 215 25 330-12s238-34 390 5v71H0z" fill="#0F766E" fill-opacity=".12"/>
+  <path d="M244 114h148l-16 212H260z" fill="white"/><path d="M265 115c0-30 25-53 53-53s53 23 53 53" stroke="#0B3558" stroke-width="13" stroke-linecap="round"/><path d="M279 190h77m-67 30h58" stroke="#DCE5EA" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="285" cy="273" r="9" fill="#B5D96C"/><circle cx="319" cy="266" r="9" fill="#B5D96C"/><circle cx="350" cy="278" r="9" fill="#B5D96C"/>
+  <circle cx="484" cy="233" r="77" fill="#B5D96C"/><circle cx="484" cy="233" r="57" stroke="white" stroke-width="5"/><text x="484" y="251" fill="#0B3558" font-family="Arial,sans-serif" font-size="54" font-weight="700" text-anchor="middle">฿</text>
+  <path d="M442 334h84m-69 20h54" stroke="#0F766E" stroke-width="8" stroke-linecap="round"/>
+</svg>

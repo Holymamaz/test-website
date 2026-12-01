@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" fill="none">
+  <defs><linearGradient id="bg" x1="20" y1="18" x2="700" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF3EC"/><stop offset="1" stop-color="#E8F4F5"/></linearGradient><linearGradient id="water" x1="207" y1="112" x2="520" y2="338" gradientUnits="userSpaceOnUse"><stop stop-color="#2A9D8F"/><stop offset="1" stop-color="#155E85"/></linearGradient></defs>
+  <rect width="720" height="450" fill="url(#bg)"/><circle cx="104" cy="82" r="84" fill="#B5D96C" fill-opacity=".25"/><path d="M0 378c111-54 190 38 301-4s200-48 419 0v76H0z" fill="#0F766E" fill-opacity=".1"/>
+  <rect x="178" y="78" width="364" height="294" rx="28" fill="white"/><rect x="202" y="101" width="316" height="248" rx="20" fill="url(#water)"/>
+  <path d="M215 159c49-27 82 26 130 0s81-26 130 0 24 14 31 10M215 267c48-26 83 26 130 0s80-26 130 0 24 14 31 10" stroke="#B5D96C" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M300 213c14-18 43-19 60-1-16 19-45 21-60 1zm60-1 24-15v31z" fill="#fff" fill-opacity=".94"/><circle cx="314" cy="210" r="3" fill="#0B3558"/><path d="M245 126v198m231-198v198M225 181h270M225 273h270" stroke="white" stroke-opacity=".24" stroke-width="2" stroke-dasharray="7 8"/>
+</svg>

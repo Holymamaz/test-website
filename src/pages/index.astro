@@ -4,6 +4,39 @@ import bhFarmLogo from "../../assets/BHFARM Logo - Stroke SVG.svg";
 import lineCall from "../../assets/Line Call - Header3.png";
 import themeTokens from "../../Notes/colors.css?raw";
 
+const googleMapsEmbedMarkup = `<iframe class="bhfarm-map-iframe" title="แผนที่สวนนกฟาร์มม้า BH FARM" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3862.280987190127!2d99.78955607413025!3d14.52591348595141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e3c948ec0f04e9%3A0x8561f76b09069e30!2z4Liq4Lin4LiZ4LiZ4LiB4Lif4Liy4Lij4LmM4Lih4Lih4LmJ4LiyIEJIIEZBUk0!5e0!3m2!1sen!2sth!4v1796114385469!5m2!1sen!2sth" width="600" height="450" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const learningModules = [
+  { title: "การวางแผนก่อนเริ่มเลี้ยงปลา", description: "เลือกชนิดปลา เป้าหมายการผลิต และประเมินการลงทุน", image: "/course-modules/module-01-planning.svg", alt: "ภาพประกอบการวางแผนฟาร์มปลา" },
+  { title: "การออกแบบบ่อและระบบเลี้ยงปลา", description: "เลือกขนาดบ่อ วางผังฟาร์ม ระบบน้ำ และระบบกรอง", image: "/course-modules/module-02-pond-design.svg", alt: "ภาพประกอบการออกแบบบ่อและระบบเลี้ยงปลา" },
+  { title: "การตรวจวัดและควบคุมคุณภาพน้ำ", description: "เรียนรู้ DO, pH, อุณหภูมิ แอมโมเนีย และการจัดการระบบน้ำ", image: "/course-modules/module-03-water-quality.svg", alt: "ภาพประกอบการตรวจวัดคุณภาพน้ำ" },
+  { title: "การจัดการอาหาร ต้นทุน และ FCR", description: "คำนวณปริมาณอาหาร ประสิทธิภาพการใช้อาหาร และต้นทุนต่อกิโลกรัม", image: "/course-modules/module-04-feed-cost.svg", alt: "ภาพประกอบการจัดการอาหารและต้นทุน" },
+  { title: "การจัดการสุขภาพปลา โรค และของเสีย", description: "สังเกตอาการผิดปกติ ป้องกันโรค และลดของเสียในระบบ", image: "/course-modules/module-05-fish-health.svg", alt: "ภาพประกอบสุขภาพปลาและการป้องกันโรค" },
+  { title: "การบริหารจัดการฟาร์มและการแก้ไขปัญหา", description: "จัดการงานประจำวัน บันทึกข้อมูล วิเคราะห์ปัญหา และเพิ่มผลผลิต", image: "/course-modules/module-06-farm-management.svg", alt: "ภาพประกอบการบริหารจัดการฟาร์มปลา" },
+];
+const learningSectionMarkup = `
+<section class="bhfarm-learning-section" id="learning-content" aria-labelledby="bhfarm-learning-title">
+  <div class="bhfarm-learning-inner">
+    <header class="bhfarm-learning-heading">
+      <span class="bhfarm-section-eyebrow">เนื้อหาหลักสูตร</span>
+      <h2 id="bhfarm-learning-title">สิ่งที่จะได้เรียนรู้</h2>
+      <p>เรียนรู้ตั้งแต่การวางแผน ออกแบบระบบ ไปจนถึงการดูแลจัดการฟาร์มปลา</p>
+    </header>
+    <div class="bhfarm-module-grid">
+      ${learningModules.map((module, index) => `
+      <article class="bhfarm-module-card">
+        <div class="bhfarm-module-card__image-wrap">
+          <img src="${module.image}" alt="${module.alt}" width="720" height="450" loading="lazy" />
+          <span class="bhfarm-module-card__number">MODULE 0${index + 1}</span>
+        </div>
+        <div class="bhfarm-module-card__body">
+          <h3>${module.title}</h3>
+          <p>${module.description}</p>
+        </div>
+      </article>`).join("")}
+    </div>
+  </div>
+</section>`;
+
 const mastheadMarker = snapshot.indexOf("id=masthead");
 const oldHeaderStart = snapshot.lastIndexOf("<header", mastheadMarker);
 const oldHeaderClosing = snapshot.indexOf("</header>", mastheadMarker);
@@ -168,6 +201,56 @@ const courseHeader = `
     background-color: var(--btn-primary-hover) !important;
   }
   .elementor-divider-separator { border-color: var(--color-secondary) !important; }
+  .bhfarm-details-section {
+    width: 100%;
+    padding: clamp(64px, 8vw, 108px) 24px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
+  }
+  .bhfarm-details-inner { width: min(100%, 1240px); margin: 0 auto; }
+  .bhfarm-details-heading { margin: 0 auto 38px; text-align: center; }
+  .bhfarm-details-heading h2 {
+    margin: 0 0 12px;
+    color: var(--color-primary);
+    font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .bhfarm-details-heading p { margin: 0; color: var(--text-secondary); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.8; }
+  .bhfarm-details-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 42px; border-block: 1px solid var(--border-color); }
+  .bhfarm-detail-card { min-height: 154px; padding: 26px 22px; text-align: center; }
+  .bhfarm-detail-card + .bhfarm-detail-card { border-left: 1px solid var(--border-color); }
+  .bhfarm-detail-card h3 { margin: 0 0 12px; color: var(--color-secondary-dark); font-size: 16px; font-weight: 750; line-height: 1.5; }
+  .bhfarm-detail-card p,
+  .bhfarm-detail-card a { margin: 0; color: var(--text-primary); font-size: clamp(16px, 1.45vw, 19px); font-weight: 700; line-height: 1.8; }
+  .bhfarm-detail-card p span { color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+  .bhfarm-detail-card a { display: block; color: var(--text-link); }
+  .bhfarm-detail-card a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .bhfarm-detail-card .bhfarm-map-link-note { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 12px; font-weight: 500; }
+  .bhfarm-map-frame { position: relative; isolation: isolate; width: 100%; overflow: hidden; aspect-ratio: 16 / 7; min-height: 280px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-aqua); box-shadow: var(--card-shadow); }
+  .bhfarm-map-iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+  .bhfarm-map-key-notice { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: var(--bg-aqua); color: var(--text-primary); text-align: center; }
+  .bhfarm-map-key-notice p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+  .bhfarm-map-key-notice code { padding: 2px 6px; border-radius: 4px; background: rgb(11 53 88 / 7%); }
+  .bhfarm-map-key-notice a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text) !important; font-size: 13px; font-weight: 750; text-decoration: none !important; }
+  .bhfarm-map-key-notice a:hover { background: var(--btn-primary-hover); }
+  .bhfarm-learning-section { padding: clamp(64px, 8vw, 108px) 24px; background: var(--bg-main); }
+  .bhfarm-learning-inner { width: min(100%, 1180px); margin: 0 auto; }
+  .bhfarm-learning-heading { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+  .bhfarm-section-eyebrow { display: inline-block; margin-bottom: 10px; color: var(--color-secondary); font-size: clamp(16px, 1.5vw, 18px); font-weight: 800; letter-spacing: .08em; }
+  .bhfarm-learning-heading h2 { margin: 0 0 10px; color: var(--color-primary); font-size: clamp(30px, 4vw, 44px); font-weight: 850; line-height: 1.35; text-wrap: balance; }
+  .bhfarm-learning-heading p { margin: 0; color: var(--text-secondary); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.8; }
+  .bhfarm-module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .bhfarm-module-card { min-width: 0; overflow: hidden; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .bhfarm-module-card:hover { transform: translateY(-4px); border-color: var(--card-hover-border); box-shadow: 0 12px 30px rgb(11 53 88 / 12%); }
+  .bhfarm-module-card__image-wrap { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-aqua); }
+  .bhfarm-module-card__image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bhfarm-module-card__number { position: absolute; top: 14px; left: 14px; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 999px; background: rgb(8 38 63 / 78%); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+  .bhfarm-module-card__body { padding: 21px 22px 24px; }
+  .bhfarm-module-card__body h3 { margin: 0 0 9px; color: var(--color-primary); font-size: clamp(18px, 1.65vw, 21px); font-weight: 800; line-height: 1.55; }
+  .bhfarm-module-card__body p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.8; }
   .elementor-element-c7345d2 .elementor-heading-title {
     font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
     font-size: clamp(36px, 4.6vw, 68px);
@@ -204,6 +287,29 @@ const courseHeader = `
     .bhfarm-course-header__contact img { width: 112px; }
   }
   @media (max-width: 768px) {
+    .bhfarm-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .bhfarm-module-card__body { padding: 18px 18px 21px; }
+    .bhfarm-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bhfarm-detail-card { min-height: 140px; padding: 22px 14px; }
+    .bhfarm-detail-card:nth-child(3) { border-left: 0; }
+    .bhfarm-detail-card:nth-child(n+3) { border-top: 1px solid var(--border-color); }
+    .bhfarm-map-frame { aspect-ratio: 4 / 3; min-height: 300px; }
+  }
+  @media (max-width: 520px) {
+    .bhfarm-learning-section { padding: 58px 18px; }
+    .bhfarm-learning-heading { margin-bottom: 28px; }
+    .bhfarm-module-grid { grid-template-columns: 1fr; gap: 18px; }
+    .bhfarm-module-card__body h3 { font-size: 19px; }
+    .bhfarm-module-card__body p { font-size: 14px; }
+    .bhfarm-details-section { padding: 58px 18px; }
+    .bhfarm-details-heading { margin-bottom: 26px; }
+    .bhfarm-details-grid { grid-template-columns: 1fr; margin-bottom: 28px; }
+    .bhfarm-detail-card { min-height: 0; padding: 20px 12px; }
+    .bhfarm-detail-card + .bhfarm-detail-card { border-top: 1px solid var(--border-color); border-left: 0; }
+    .bhfarm-map-frame { aspect-ratio: 1 / 1; min-height: 280px; }
+    .bhfarm-map-open { right: 12px; bottom: 12px; }
+  }
+  @media (max-width: 768px) {
     #post-4 .elementor-element-2cb5f4f {
       --padding-top: 150px !important;
       --padding-bottom: 64px !important;
@@ -218,8 +324,8 @@ const courseHeader = `
     }
     .bhfarm-course-header__brand img { height: 74px; max-width: 66px; }
     .bhfarm-course-nav { display: none; }
-    .bhfarm-course-header__contact { grid-column: 2; grid-row: 1; justify-self: center; width: 150px; }
-    .bhfarm-course-header__contact img { width: 150px; }
+    .bhfarm-course-header__contact { grid-column: 2; grid-row: 1; justify-self: center; width: clamp(82px, 18vw, 124px); max-width: 100%; }
+    .bhfarm-course-header__contact img { width: 100%; max-width: 124px; }
     .bhfarm-course-menu { display: block; grid-column: 3; grid-row: 1; justify-self: end; position: relative; }
     .bhfarm-course-menu > summary {
       width: 44px;
@@ -266,5 +372,7 @@ const pageWithBhFarmHeader =
   pageWithoutOldHeader.slice(0, newBodyOpeningEnd) +
   courseHeader +
   pageWithoutOldHeader.slice(newBodyOpeningEnd);
+const pageWithMap = pageWithBhFarmHeader.replace("<!-- BH_FARM_MAP_SLOT -->", googleMapsEmbedMarkup);
+const pageWithLearningModules = pageWithMap.replace("<!-- BH_FARM_LEARNING_SECTION_SLOT -->", learningSectionMarkup);
 ---
-<Fragment set:html={pageWithBhFarmHeader} />
+<Fragment set:html={pageWithLearningModules} />
