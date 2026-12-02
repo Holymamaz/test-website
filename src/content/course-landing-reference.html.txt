@@ -176,7 +176,7 @@
     <div class="bhfarm-details-grid">
       <article class="bhfarm-detail-card">
         <h3>วันอบรม</h3>
-        <p>21 พฤศจิกายน 2569<br><span>วันเสาร์</span></p>
+        <p>19 ธันวาคม 2569<br><span>วันเสาร์</span></p>
       </article>
       <article class="bhfarm-detail-card">
         <h3>เวลาอบรม</h3>

@@ -1,7 +1,8 @@
 ---
 import snapshot from "../content/course-landing-reference.html.txt?raw";
 import bhFarmLogo from "../../assets/BHFARM Logo - Stroke SVG.svg";
-import lineCall from "../../assets/Line Call - Header3.png";
+import lineCall from "../../assets/Line Call - Header4.png";
+import lineQr from "../../assets/LINE Code/LINE QR - SVG.svg";
 import themeTokens from "../../Notes/colors.css?raw";
 
 const googleMapsEmbedMarkup = `<iframe class="bhfarm-map-iframe" title="แผนที่สวนนกฟาร์มม้า BH FARM" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3862.280987190127!2d99.78955607413025!3d14.52591348595141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e3c948ec0f04e9%3A0x8561f76b09069e30!2z4Liq4Lin4LiZ4LiZ4LiB4Lif4Liy4Lij4LmM4Lih4Lih4LmJ4LiyIEJIIEZBUk0!5e0!3m2!1sen!2sth!4v1796114385469!5m2!1sen!2sth" width="600" height="450" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -148,9 +149,9 @@ const whyUsSectionMarkup = `
 </section>`;
 
 const audienceGroups = [
-  { image: "/course-audience/audience-beginner-fish-farming.svg", alt: "ภาพประกอบผู้เริ่มต้นเรียนรู้การเลี้ยงปลาจากบ่อจริง", title: "ผู้เริ่มต้นที่สนใจเลี้ยงปลา", intro: "สำหรับผู้ที่ยังไม่มีประสบการณ์ หรือกำลังสนใจเริ่มต้นเลี้ยงปลา", benefit: "เรียนรู้พื้นฐาน เทคนิค และสิ่งที่ควรเตรียมก่อนเริ่มเลี้ยง เข้าใจข้อควรระวัง เพื่อเริ่มต้นได้อย่างมั่นใจและลดข้อผิดพลาดที่ไม่จำเป็น" },
-  { image: "/course-audience/audience-planned-fish-farm.svg", alt: "ภาพประกอบการวางแผนออกแบบฟาร์มและระบบบ่อเลี้ยงปลา", title: "ผู้ที่วางแผนทำฟาร์มปลาเป็นอาชีพ", intro: "สำหรับผู้ที่กำลังวางแผนลงทุน สร้างบ่อ หรือพัฒนาฟาร์มเลี้ยงปลาในอนาคต", benefit: "เห็นตัวอย่างฟาร์มและระบบที่ใช้งานจริง เรียนรู้แนวทางจัดวางบ่อ ระบบกรอง และอุปกรณ์ เพื่อประกอบการออกแบบและวางแผนฟาร์มของตัวเอง" },
-  { image: "/course-audience/audience-current-fish-farmer.svg", alt: "ภาพประกอบเกษตรกรทบทวนระบบและการจัดการฟาร์มปลา", title: "เกษตรกรผู้เลี้ยงปลาอยู่แล้ว", intro: "สำหรับผู้ที่มีฟาร์มหรือประสบการณ์เลี้ยงปลา และต้องการพัฒนาระบบให้มีประสิทธิภาพยิ่งขึ้น", benefit: "เปิดมุมมองจากการเยี่ยมชมฟาร์มจริง แลกเปลี่ยนประสบการณ์ และเรียนรู้แนวทางจัดการรูปแบบอื่น เพื่อนำไปเปรียบเทียบและปรับปรุงฟาร์มของตัวเอง" },
+  { image: "/course-audience/audience-beginner-fish-farming.webp", alt: "บ่อเลี้ยงปลาในถังสีน้ำเงินของ BH FARM สำหรับผู้เริ่มต้นเรียนรู้การเลี้ยงปลา", title: "ผู้เริ่มต้นที่สนใจเลี้ยงปลา", intro: "สำหรับผู้ที่ยังไม่มีประสบการณ์ หรือกำลังสนใจเริ่มต้นเลี้ยงปลา", benefit: "เรียนรู้พื้นฐาน เทคนิค และสิ่งที่ควรเตรียมก่อนเริ่มเลี้ยง เข้าใจข้อควรระวัง เพื่อเริ่มต้นได้อย่างมั่นใจและลดข้อผิดพลาดที่ไม่จำเป็น" },
+  { image: "/course-audience/audience-planned-fish-farm.webp", alt: "บ่อเลี้ยงปลาและพื้นที่เกษตรสำหรับผู้วางแผนสร้างฟาร์มปลา", title: "ผู้ที่วางแผนทำฟาร์มปลาเป็นอาชีพ", intro: "สำหรับผู้ที่กำลังวางแผนลงทุน สร้างบ่อ หรือพัฒนาฟาร์มเลี้ยงปลาในอนาคต", benefit: "เห็นตัวอย่างฟาร์มและระบบที่ใช้งานจริง เรียนรู้แนวทางจัดวางบ่อ ระบบกรอง และอุปกรณ์ เพื่อประกอบการออกแบบและวางแผนฟาร์มของตัวเอง" },
+  { image: "/course-audience/audience-current-fish-farmer.webp", alt: "บ่อปลาในโรงเรือนขนาดใหญ่ของ BH FARM สำหรับเกษตรกรผู้เลี้ยงปลา", title: "เกษตรกรผู้เลี้ยงปลาอยู่แล้ว", intro: "สำหรับผู้ที่มีฟาร์มหรือประสบการณ์เลี้ยงปลา และต้องการพัฒนาระบบให้มีประสิทธิภาพยิ่งขึ้น", benefit: "เปิดมุมมองจากการเยี่ยมชมฟาร์มจริง แลกเปลี่ยนประสบการณ์ และเรียนรู้แนวทางจัดการรูปแบบอื่น เพื่อนำไปเปรียบเทียบและปรับปรุงฟาร์มของตัวเอง" },
 ];
 const audienceSectionMarkup = `
 <section class="bhfarm-audience-section" id="course-audience" aria-labelledby="bhfarm-audience-title">
@@ -183,31 +184,57 @@ const faviconMarkup = `<link rel="icon" type="image/x-icon" href="/favicon.ico" 
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
 <meta name="theme-color" content="#0B3558" />`;
+const lineBookingUrl = "https://page.line.me/190hhtvh?oat_content=url&openQrModal=true";
+const setElementorButtonHref = (html: string, widgetId: string, destination: string) => {
+  const markerIndex = html.indexOf(`data-id=${widgetId}`);
+  const anchorStart = html.indexOf("<a ", markerIndex);
+  const anchorEnd = html.indexOf(">", anchorStart);
+  const hrefStart = html.indexOf("href=#", anchorStart);
+  if (markerIndex < 0 || anchorStart < 0 || hrefStart < 0 || hrefStart > anchorEnd) {
+    throw new Error(`Could not find the button link for Elementor widget ${widgetId}.`);
+  }
+  return html.slice(0, hrefStart) + `href="${destination.replace(/&/g, "&amp;")}"` + html.slice(hrefStart + "href=#".length);
+};
 const snapshotForPage = snapshot
   .replace(/<link\b(?=[^>]*\brel=["']?(?:shortcut\s+)?icon\b)[^>]*>/gi, "")
   .replace("</head>", `${faviconMarkup}</head>`);
+const snapshotWithCtas = setElementorButtonHref(
+  setElementorButtonHref(
+    setElementorButtonHref(snapshotForPage, "7ba1da6", lineBookingUrl),
+    "6ac07a6",
+    "#contact-us",
+  ),
+  "a63cbf6",
+  lineBookingUrl,
+);
+const frameSrcDirective = /frame-src[^;]*;/i;
+if (!frameSrcDirective.test(snapshotWithCtas)) throw new Error("Could not find the page Content Security Policy frame-src directive.");
+const snapshotWithFrames = snapshotWithCtas.replace(frameSrcDirective, (directive) =>
+  `${directive.slice(0, -1)} https://www.youtube-nocookie.com https://www.youtube.com;`,
+);
 
-const mastheadMarker = snapshotForPage.indexOf("id=masthead");
-const oldHeaderStart = snapshotForPage.lastIndexOf("<header", mastheadMarker);
-const oldHeaderClosing = snapshotForPage.indexOf("</header>", mastheadMarker);
-const bodyOpening = snapshotForPage.indexOf("<body");
-const bodyOpeningEnd = snapshotForPage.indexOf(">", bodyOpening) + 1;
+const mastheadMarker = snapshotWithFrames.indexOf("id=masthead");
+const oldHeaderStart = snapshotWithFrames.lastIndexOf("<header", mastheadMarker);
+const oldHeaderClosing = snapshotWithFrames.indexOf("</header>", mastheadMarker);
+const bodyOpening = snapshotWithFrames.indexOf("<body");
+const bodyOpeningEnd = snapshotWithFrames.indexOf(">", bodyOpening) + 1;
 
 if (mastheadMarker < 0 || oldHeaderStart < 0 || oldHeaderClosing < 0 || bodyOpeningEnd < 1) {
   throw new Error("Could not locate the saved page header and body.");
 }
 
 const heroSectionOpen = '<div class="elementor-element elementor-element-2cb5f4f e-flex e-con-boxed e-con e-parent e-lazyloaded" data-id=2cb5f4f data-element_type=container data-e-type=container data-settings=\'{"background_background":"classic"}\'>';
-const experienceSectionStart = snapshotForPage.indexOf('class="elementor-element elementor-element-24c68a1');
-const experienceSectionEnd = snapshotForPage.indexOf('<div class="elementor-element elementor-element-3565d7f', experienceSectionStart);
+const experienceSectionStart = snapshotWithFrames.indexOf('class="elementor-element elementor-element-24c68a1');
+const experienceSectionEnd = snapshotWithFrames.indexOf('<div class="elementor-element elementor-element-3565d7f', experienceSectionStart);
 if (experienceSectionStart < 0 || experienceSectionEnd < 0) {
   throw new Error("Could not locate the farm experience banner in the saved page.");
 }
-const experienceBanner = snapshotForPage.slice(experienceSectionStart, experienceSectionEnd)
+const experienceBanner = snapshotWithFrames.slice(experienceSectionStart, experienceSectionEnd)
+  .replace("<h2", '<h2 id="bhfarm-experience-title"')
   .replace("Explore The World", "เรียนรู้จากฟาร์มเลี้ยงปลาจริง")
   .replace("Diremit mundi mare undae nunc mixtam tanto sibi. Nubes unda concordi. Fert his. Recessit mentes praecipites locum caligine sui egens erat. Silvas caeli regna.", "เรียนรู้จากฟาร์มที่ลงมือเลี้ยงปลาจริง เห็นขั้นตอนการทำงาน เข้าใจระบบและวิธีจัดการจากประสบการณ์ตรง พร้อมนำความรู้ไปปรับใช้กับฟาร์มของคุณ")
   .replace("<span class=elementor-button-text>Learn More</span>", "<span class=elementor-button-text>ติดต่อเรา</span>");
-const pageWithExperienceBanner = snapshotForPage.slice(0, experienceSectionStart) + experienceBanner + audienceSectionMarkup + snapshotForPage.slice(experienceSectionEnd);
+const pageWithExperienceBanner = snapshotWithFrames.slice(0, experienceSectionStart) + experienceBanner + audienceSectionMarkup + snapshotWithFrames.slice(experienceSectionEnd);
 const previousEventPhotos = [
   { src: "/previous-events/previous-event-farm-pond-instruction.webp", alt: "วิทยากรอธิบายการดูแลบ่อปลาให้ผู้เข้าอบรมที่ BH FARM", width: 1288, height: 804 },
   { src: "/previous-events/previous-event-training-group-by-pond.webp", alt: "ผู้เข้าอบรมร่วมชมบ่อปลาและเรียนรู้การเลี้ยงปลาที่ BH FARM", width: 756, height: 770 },
@@ -230,24 +257,26 @@ const previousEventGalleryPhotos = [
   { src: "/previous-events/gallery/aquaculture-course-classroom-13.webp", alt: "ผู้เข้าอบรมฟังบรรยายเรื่องการเลี้ยงปลาในห้องเรียน", width: 1440, height: 656 },
   { src: "/previous-events/gallery/course-participants-visit-fish-farm-14.webp", alt: "ผู้เข้าอบรมเยี่ยมชมบ่อปลาและเรียนรู้ระบบฟาร์ม BH FARM", width: 1440, height: 810 },
 ];
-const previousEventCarouselMarkup = `<section class="bhfarm-event-carousel" aria-label="แกลเลอรีภาพบรรยากาศการอบรมที่ผ่านมา">
+const previousEventCarouselMarkup = `<section class="bhfarm-event-carousel" id="bhfarm-event-gallery" aria-label="แกลเลอรีภาพบรรยากาศการอบรมที่ผ่านมา">
   <div class="bhfarm-event-carousel__inner">
     <h2 class="bhfarm-event-carousel__title">ภาพบรรยากาศการอบรมที่ผ่านมา</h2>
-    <div class="bhfarm-event-carousel__controls" aria-label="ควบคุมแกลเลอรี">
-      <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="previous" aria-label="ดูภาพก่อนหน้า">‹</button>
-      <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="next" aria-label="ดูภาพถัดไป">›</button>
-    </div>
-    <div class="bhfarm-event-carousel__viewport" tabindex="0" aria-roledescription="carousel" aria-label="ภาพกิจกรรมอบรม 14 ภาพ">
-      <div class="bhfarm-event-carousel__track">
-        ${previousEventGalleryPhotos.map((photo, index) => {
-          const number = String(index + 1).padStart(2, "0");
-          return `<figure class="bhfarm-event-carousel__slide" aria-label="ภาพที่ ${index + 1} จาก ${previousEventGalleryPhotos.length}">
-            <a class="bhfarm-event-carousel__image-link" href="${photo.src.replace("/gallery/", "/full-size/")}" aria-label="เปิดภาพขนาดเต็ม: ${photo.alt}">
-              <img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>บรรยากาศการอบรม ${number}</figcaption>
-          </figure>`;
-        }).join("")}
+    <div class="bhfarm-event-carousel__frame">
+      <div class="bhfarm-event-carousel__viewport" tabindex="0" aria-roledescription="carousel" aria-label="ภาพกิจกรรมอบรม 14 ภาพ">
+        <div class="bhfarm-event-carousel__track">
+          ${previousEventGalleryPhotos.map((photo, index) => {
+            const number = String(index + 1).padStart(2, "0");
+            return `<figure class="bhfarm-event-carousel__slide" aria-label="ภาพที่ ${index + 1} จาก ${previousEventGalleryPhotos.length}">
+              <a class="bhfarm-event-carousel__image-link" href="${photo.src.replace("/gallery/", "/full-size/")}" aria-label="เปิดภาพขนาดเต็ม: ${photo.alt}">
+                <img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>บรรยากาศการอบรม ${number}</figcaption>
+            </figure>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="bhfarm-event-carousel__controls" role="group" aria-label="ควบคุมแกลเลอรี">
+        <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="previous" aria-label="ดูภาพก่อนหน้า">‹</button>
+        <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="next" aria-label="ดูภาพถัดไป">›</button>
       </div>
     </div>
     <div class="bhfarm-event-carousel__pagination" aria-label="เลือกภาพในแกลเลอรี">
@@ -315,6 +344,19 @@ const previousEventCarouselMarkup = `<section class="bhfarm-event-carousel" aria
     slides.forEach((slide) => observer.observe(slide));
   })();
 </script>`;
+const trainingVideosMarkup = `<section class="bhfarm-training-videos" aria-labelledby="bhfarm-training-videos-title">
+  <div class="bhfarm-training-videos__inner">
+    <h2 id="bhfarm-training-videos-title">วิดีโอบรรยากาศการอบรม</h2>
+    <div class="bhfarm-training-videos__grid">
+      <div class="bhfarm-training-videos__item">
+        <iframe src="https://www.youtube-nocookie.com/embed/o6oj3ns9JZ0" title="วิดีโอบรรยากาศการอบรม BH FARM 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="bhfarm-training-videos__item">
+        <iframe src="https://www.youtube-nocookie.com/embed/692Kmck-sl4" title="วิดีโอบรรยากาศการอบรม BH FARM 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>`;
 const contactSectionMarkup = `<section class="bhfarm-contact-section" id="contact-us" aria-labelledby="bhfarm-contact-title">
   <div class="bhfarm-contact-inner">
     <header class="bhfarm-contact-heading">
@@ -324,17 +366,15 @@ const contactSectionMarkup = `<section class="bhfarm-contact-section" id="contac
     <div class="bhfarm-contact-options">
       <article class="bhfarm-contact-card bhfarm-contact-card--line">
         <div class="bhfarm-contact-card__copy">
-          <span class="bhfarm-contact-card__label">LINE OFFICIAL ACCOUNT</span>
           <h3>สำรองที่นั่งผ่าน LINE OA</h3>
           <p>สแกน QR Code เพื่อเพิ่มเพื่อนและติดต่อ BH FARM</p>
-          <a class="bhfarm-contact-button" href="https://lin.ee/rRurdV8" target="_blank" rel="noopener noreferrer">เพิ่มเพื่อนทาง LINE <span aria-hidden="true">↗</span></a>
+          <a class="bhfarm-contact-button" href="${lineBookingUrl}" target="_blank" rel="noopener noreferrer">เพิ่มเพื่อนทาง LINE <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="bhfarm-contact-qr-link" href="https://lin.ee/rRurdV8" target="_blank" rel="noopener noreferrer" aria-label="เปิด LINE OA ของ BH FARM">
-          <img src="/contact/line-qr-placeholder.svg" alt="ภาพตัวอย่างตำแหน่ง QR Code สำหรับติดต่อ BH FARM ทาง LINE OA — ใช้ลิงก์เพิ่มเพื่อนชั่วคราวได้" width="512" height="512" loading="lazy" decoding="async" />
+        <a class="bhfarm-contact-qr-link" href="${lineQr.src}" aria-haspopup="dialog" aria-controls="bhfarm-line-qr-lightbox" aria-label="ขยาย QR Code LINE ของ BH FARM">
+          <img src="${lineQr.src}" alt="QR Code LINE Official Account ของ BH FARM สำหรับสแกนเพื่อเพิ่มเพื่อนและติดต่อสอบถาม" width="518" height="518" loading="lazy" decoding="async" />
         </a>
       </article>
       <article class="bhfarm-contact-card bhfarm-contact-card--phone">
-        <span class="bhfarm-contact-card__label">PHONE</span>
         <div class="bhfarm-contact-card__icon" aria-hidden="true">☎</div>
         <h3>โทรสอบถามรายละเอียดเพิ่มเติม</h3>
         <p>ทีมงาน BH FARM พร้อมให้ข้อมูลเกี่ยวกับการอบรม</p>
@@ -343,7 +383,6 @@ const contactSectionMarkup = `<section class="bhfarm-contact-section" id="contac
     </div>
     <div class="bhfarm-contact-map">
       <div class="bhfarm-contact-map__heading">
-        <span class="bhfarm-section-eyebrow">LOCATION</span>
         <h2>สถานที่จัดอบรม ณ ฟาร์ม BH FARM</h2>
         <p>สวนนกฟาร์มม้า 123/1 ม.15 ต.เลาขวัญ อ.เลาขวัญ จ.กาญจนบุรี 71210</p>
       </div>
@@ -351,6 +390,27 @@ const contactSectionMarkup = `<section class="bhfarm-contact-section" id="contac
         <!-- BH_FARM_CONTACT_MAP_SLOT -->
       </div>
     </div>
+  </div>
+  <dialog class="bhfarm-line-qr-lightbox" id="bhfarm-line-qr-lightbox" aria-label="QR Code LINE ของ BH FARM">
+    <button type="button" class="bhfarm-line-qr-lightbox__close" aria-label="ปิด QR Code">×</button>
+    <img src="${lineQr.src}" alt="QR Code LINE Official Account ของ BH FARM สำหรับสแกนเพื่อเพิ่มเพื่อนและติดต่อสอบถาม" width="518" height="518" />
+  </dialog>
+</section>
+<script>
+  (() => {
+    const qrLink = document.querySelector(".bhfarm-contact-qr-link");
+    const qrDialog = document.querySelector(".bhfarm-line-qr-lightbox");
+    if (!qrLink || !qrDialog) return;
+    qrLink.addEventListener("click", (event) => { event.preventDefault(); qrDialog.showModal(); });
+    qrDialog.querySelector(".bhfarm-line-qr-lightbox__close").addEventListener("click", () => qrDialog.close());
+    qrDialog.addEventListener("click", (event) => { if (event.target === qrDialog) qrDialog.close(); });
+  })();
+</script>`;
+const finalCtaMarkup = `<section class="bhfarm-final-cta" id="bhfarm-final-cta" aria-labelledby="bhfarm-final-cta-title">
+  <div class="bhfarm-final-cta__inner">
+    <h2 id="bhfarm-final-cta-title">พร้อมเริ่มต้นเส้นทางการเลี้ยงปลาไปกับ BH FARM แล้วหรือยัง?</h2>
+    <p>สำรองที่นั่งวันนี้ แล้วมาพบกันที่ BH FARM!</p>
+    <a class="bhfarm-final-cta__button" href="${lineBookingUrl}">จองที่นั่ง <span aria-hidden="true">↗</span></a>
   </div>
 </section>`;
 const updateUpcomingSection = (html: string) => {
@@ -384,7 +444,7 @@ const updateUpcomingSection = (html: string) => {
     return `<img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" />`;
   });
   if (photoIndex !== previousEventPhotos.length) throw new Error("Could not replace all previous-event photos.");
-  return html.slice(0, sectionStart) + sectionWithPhotos + previousEventCarouselMarkup + contactSectionMarkup + html.slice(sectionEnd);
+  return html.slice(0, sectionStart) + sectionWithPhotos + previousEventCarouselMarkup + trainingVideosMarkup + contactSectionMarkup + finalCtaMarkup + html.slice(sectionEnd);
 };
 const pageWithUpcomingGallery = updateUpcomingSection(pageWithExperienceBanner);
 const pageWithHeroSlot = pageWithUpcomingGallery.replace(heroSectionOpen, `${heroSectionOpen}<!-- BH_FARM_HERO_SLIDER_SLOT -->`);
@@ -400,11 +460,11 @@ const courseHeader = `
       <a class="bhfarm-course-nav__item bhfarm-course-nav__item--active" href="https://bh-farm.com/">หน้าหลัก</a>
       <a class="bhfarm-course-nav__item" href="https://bh-farm.com/about-us/">เกี่ยวกับเรา</a>
       <a class="bhfarm-course-nav__item bhfarm-course-nav__item--last" href="https://bh-farm.com/contact-us/">ติดต่อเรา</a>
-      <a class="bhfarm-course-nav__booking" href="#">จองที่นั่ง</a>
+      <a class="bhfarm-course-nav__booking" href="${lineBookingUrl}">จองที่นั่ง</a>
     </nav>
 
-    <a class="bhfarm-course-header__contact" href="https://lin.ee/rRurdV8" aria-label="ติดต่อ BH FARM ผ่าน LINE" target="_blank" rel="noopener noreferrer">
-      <img src="${lineCall.src}" alt="ติดต่อ BH FARM ผ่าน LINE" />
+    <a class="bhfarm-course-header__contact" href="https://lin.ee/rRurdV8" aria-label="ติดต่อ BH FARM ผ่าน LINE">
+      <img src="${lineCall.src}" alt="ติดต่อ BH FARM ผ่าน LINE OA หรือโทร 094-429-6915" />
     </a>
 
     <details class="bhfarm-course-menu">
@@ -413,7 +473,7 @@ const courseHeader = `
         <a href="https://bh-farm.com/">หน้าหลัก</a>
         <a href="https://bh-farm.com/about-us/">เกี่ยวกับเรา</a>
         <a href="https://bh-farm.com/contact-us/">ติดต่อเรา</a>
-        <a class="bhfarm-course-menu__booking" href="#">จองที่นั่ง</a>
+        <a class="bhfarm-course-menu__booking" href="${lineBookingUrl}">จองที่นั่ง</a>
       </nav>
     </details>
   </div>
@@ -486,7 +546,7 @@ const courseHeader = `
     border-radius: 999px;
     background: var(--btn-primary-bg);
     color: var(--btn-primary-text) !important;
-    font-size: clamp(15px, 1.15vw, 18px);
+    font-size: clamp(17px, 1.25vw, 20px);
     font-weight: 700;
     line-height: 1.25;
     white-space: nowrap;
@@ -560,6 +620,7 @@ const courseHeader = `
     border-color: var(--btn-primary-bg) !important;
     background-color: var(--btn-primary-bg) !important;
     color: var(--btn-primary-text) !important;
+    font-size: clamp(17px, 1.4vw, 20px) !important;
   }
   .elementor-button:hover,
   .elementor-button:focus {
@@ -600,7 +661,7 @@ const courseHeader = `
   .bhfarm-map-key-notice { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: var(--bg-aqua); color: var(--text-primary); text-align: center; }
   .bhfarm-map-key-notice p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
   .bhfarm-map-key-notice code { padding: 2px 6px; border-radius: 4px; background: rgb(11 53 88 / 7%); }
-  .bhfarm-map-key-notice a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text) !important; font-size: 13px; font-weight: 750; text-decoration: none !important; }
+  .bhfarm-map-key-notice a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text) !important; font-size: 16px; font-weight: 750; text-decoration: none !important; }
   .bhfarm-map-key-notice a:hover { background: var(--btn-primary-hover); }
   .bhfarm-learning-section { padding: clamp(64px, 8vw, 108px) 24px; background: var(--bg-main); }
   .bhfarm-learning-inner { width: min(100%, 1180px); margin: 0 auto; }
@@ -647,10 +708,11 @@ const courseHeader = `
   .bhfarm-event-carousel { padding: clamp(46px, 6vw, 76px) 24px; background: var(--bg-secondary); }
   .bhfarm-event-carousel__inner { width: min(100%, 1180px); margin: 0 auto; }
   .bhfarm-event-carousel__title { margin: 0; color: var(--color-primary); font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: clamp(25px, 3.4vw, 38px); font-weight: 850; line-height: 1.4; text-align: center; }
-  .bhfarm-event-carousel__controls { display: flex; justify-content: flex-end; gap: 10px; margin: 0 0 14px; }
-  .bhfarm-event-carousel__arrow { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--border-color); border-radius: 50%; background: var(--card-bg); color: var(--color-primary); font: 700 30px/1 system-ui, sans-serif; cursor: pointer; box-shadow: var(--card-shadow); }
-  .bhfarm-event-carousel__arrow:hover, .bhfarm-event-carousel__arrow:focus-visible { border-color: var(--color-secondary); background: var(--color-secondary); color: #fff; }
-  .bhfarm-event-carousel__viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--color-secondary) transparent; }
+  .bhfarm-event-carousel__frame { position: relative; }
+  .bhfarm-event-carousel__controls { position: absolute; inset: 0; z-index: 2; display: flex; align-items: stretch; justify-content: space-between; pointer-events: none; }
+  .bhfarm-event-carousel__arrow { display: grid; width: clamp(48px, 5.5vw, 76px); height: 100%; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 32%); border-radius: 10px; background: rgb(8 38 63 / 56%); color: #fff; font: 500 clamp(38px, 4.5vw, 60px)/1 system-ui, sans-serif; cursor: pointer; opacity: .86; pointer-events: auto; transition: background .18s ease, opacity .18s ease; }
+  .bhfarm-event-carousel__arrow:hover, .bhfarm-event-carousel__arrow:focus-visible { background: var(--color-secondary); color: #fff; opacity: 1; }
+  .bhfarm-event-carousel__viewport { position: relative; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--color-secondary) transparent; }
   .bhfarm-event-carousel__track { display: flex; gap: 20px; padding: 2px 0 14px; }
   .bhfarm-event-carousel__slide { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 0; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--card-border); border-radius: 14px; background: var(--bg-aqua); box-shadow: var(--card-shadow); scroll-snap-align: start; }
   .bhfarm-event-carousel__image-link { display: block; width: 100%; height: 100%; cursor: zoom-in; }
@@ -661,7 +723,14 @@ const courseHeader = `
   .bhfarm-event-carousel__pagination button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--color-secondary); }
   .bhfarm-event-carousel__arrow:focus-visible, .bhfarm-event-carousel__pagination button:focus-visible, .bhfarm-event-carousel__viewport:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
   @media (max-width: 768px) { .bhfarm-event-carousel__slide { flex-basis: calc((100% - 20px) / 2); } }
-  @media (max-width: 520px) { .bhfarm-event-carousel { padding: 42px 18px; } .bhfarm-event-carousel__slide { flex-basis: 88%; } .bhfarm-event-carousel__controls { margin-top: 14px; } }
+  @media (max-width: 520px) { .bhfarm-event-carousel { padding: 42px 18px; } .bhfarm-event-carousel__slide { flex-basis: 88%; } .bhfarm-event-carousel__arrow { width: 44px; border-radius: 8px; font-size: 34px; } }
+  .bhfarm-training-videos { padding: clamp(46px, 6vw, 76px) 24px; background: var(--bg-aqua); }
+  .bhfarm-training-videos__inner { width: min(100%, 1180px); margin: 0 auto; }
+  .bhfarm-training-videos h2 { margin: 0 0 30px; color: var(--color-primary); font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: clamp(25px, 3.4vw, 38px); font-weight: 850; line-height: 1.4; text-align: center; }
+  .bhfarm-training-videos__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 28px; }
+  .bhfarm-training-videos__item { width: min(100%, 360px); overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid var(--card-border); border-radius: 16px; background: #07131d; box-shadow: var(--card-shadow); }
+  .bhfarm-training-videos__item iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 600px) { .bhfarm-training-videos { padding: 42px 18px; } .bhfarm-training-videos__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
   .bhfarm-event-lightbox { position: fixed; width: min(1600px, 96vw); max-width: 96vw; max-height: 96vh; overflow: visible; padding: 0; border: 0; background: transparent; color: #fff; }
   .bhfarm-event-lightbox::backdrop { background: rgb(3 15 24 / 92%); backdrop-filter: blur(5px); }
   .bhfarm-event-lightbox__figure { display: grid; width: 100%; height: 92vh; max-height: 92vh; place-items: center; margin: 0; }
@@ -684,12 +753,12 @@ const courseHeader = `
   .bhfarm-contact-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .bhfarm-contact-card { display: flex; min-width: 0; min-height: 250px; align-items: center; gap: 24px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--card-border); border-radius: 18px; background: var(--card-bg); box-shadow: var(--card-shadow); }
   .bhfarm-contact-card__copy { flex: 1 1 auto; min-width: 0; }
-  .bhfarm-contact-card__label { display: inline-block; margin-bottom: 10px; color: var(--color-secondary); font: 800 11px/1.4 system-ui, sans-serif; letter-spacing: .13em; }
   .bhfarm-contact-card h3 { margin: 0 0 9px; color: var(--color-primary); font-size: clamp(20px, 2vw, 25px); font-weight: 850; line-height: 1.55; }
   .bhfarm-contact-card p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.8; }
-  .bhfarm-contact-qr-link { display: block; flex: 0 0 clamp(112px, 15vw, 180px); overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; background: #fff; }
+  .bhfarm-contact-card__label { display: inline-block; margin-bottom: 10px; color: var(--color-secondary); font: 800 11px/1.4 system-ui, sans-serif; letter-spacing: .13em; }
+  .bhfarm-contact-qr-link { display: block; flex: 0 0 clamp(160px, 20vw, 200px); overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; background: #fff; cursor: zoom-in; }
   .bhfarm-contact-qr-link img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .bhfarm-contact-button { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; margin-top: 16px; padding: 0 17px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text) !important; font-size: 14px; font-weight: 750; text-decoration: none; }
+  .bhfarm-contact-button { display: inline-flex; min-height: 48px; align-items: center; gap: 8px; margin-top: 16px; padding: 0 19px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text) !important; font-size: 17px; font-weight: 750; text-decoration: none; }
   .bhfarm-contact-button:hover, .bhfarm-contact-button:focus-visible { background: var(--btn-primary-hover); color: var(--btn-primary-text) !important; }
   .bhfarm-contact-card--phone { flex-direction: column; align-items: flex-start; justify-content: center; }
   .bhfarm-contact-card__icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 4px; border-radius: 50%; background: var(--bg-aqua); color: var(--color-secondary); font-size: 25px; }
@@ -699,8 +768,56 @@ const courseHeader = `
   .bhfarm-contact-map__heading { margin-bottom: 22px; text-align: center; }
   .bhfarm-contact-map__heading h2 { font-size: clamp(24px, 3vw, 34px); }
   .bhfarm-contact-map__heading p { margin: 9px 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.8; }
+  .bhfarm-final-cta { position: relative; display: grid; min-height: 370px; place-items: center; overflow: hidden; padding: clamp(64px, 8vw, 104px) 24px; background-color: var(--bg-dark); background-image: linear-gradient(110deg, rgb(4 28 42 / 78%), rgb(4 28 42 / 48%)), url('/hero/hero-bh-farm-outdoor-pond.webp'); background-position: center; background-size: cover; background-attachment: fixed; text-align: center; }
+  .bhfarm-final-cta__inner { position: relative; z-index: 1; width: min(100%, 940px); margin: 0 auto; }
+  .bhfarm-final-cta h2 { margin: 0; color: #fff; font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: clamp(29px, 4.2vw, 52px); font-weight: 900; line-height: 1.45; text-wrap: balance; text-shadow: 0 2px 18px rgb(0 0 0 / 32%); }
+  .bhfarm-final-cta p { margin: 14px 0 28px; color: #fff; font-size: clamp(17px, 2vw, 22px); line-height: 1.7; text-shadow: 0 2px 12px rgb(0 0 0 / 42%); }
+  .bhfarm-final-cta__button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 10px; padding: 0 32px; border: 1px solid transparent; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; transition: background .18s ease, color .18s ease, transform .18s ease; }
+  .bhfarm-final-cta__button:hover, .bhfarm-final-cta__button:focus-visible { background: var(--btn-primary-hover); color: var(--btn-primary-text); transform: translateY(-2px); }
+  .bhfarm-final-cta__button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 768px) { .bhfarm-final-cta { min-height: 330px; background-attachment: scroll; } .bhfarm-final-cta__button { min-height: 50px; padding: 0 27px; font-size: 17px; } }
+  .bhfarm-site-footer { padding: 56px 24px 20px; background: var(--color-primary); color: #fff; }
+  .bhfarm-site-footer__inner { display: grid; width: min(100%, 1240px); grid-template-columns: 1.1fr 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); margin: 0 auto; }
+  .bhfarm-footer-column { min-width: 0; }
+  .bhfarm-footer-column > summary { list-style: none; color: #fff; font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .bhfarm-footer-column > summary::-webkit-details-marker { display: none; }
+  .bhfarm-footer-column > summary::after { content: ""; }
+  .bhfarm-footer-column--brand > summary { display: none; }
+  .bhfarm-footer-brand { display: inline-flex; margin-bottom: 16px; }
+  .bhfarm-footer-brand img { display: block; width: auto; height: 90px; max-width: 120px; object-fit: contain; }
+  .bhfarm-footer-slogan { max-width: 300px; margin: 0; color: rgb(255 255 255 / 78%); font-size: 15px; line-height: 1.75; }
+  .bhfarm-footer-links { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .bhfarm-footer-links a, .bhfarm-footer-contact a { color: rgb(255 255 255 / 86%); font-size: 15px; line-height: 1.6; text-decoration: none; transition: color .18s ease; }
+  .bhfarm-footer-links a:hover, .bhfarm-footer-links a:focus-visible, .bhfarm-footer-contact a:hover, .bhfarm-footer-contact a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .bhfarm-footer-contact { display: grid; gap: 17px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .bhfarm-footer-contact li { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 12px; }
+  .bhfarm-footer-contact svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; color: #8ee0d1; }
+  .bhfarm-footer-copyright { width: min(100%, 1240px); margin: 42px auto 0; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 18%); color: rgb(255 255 255 / 64%); font-size: 13px; text-align: center; }
+  @media (max-width: 900px) {
+    .bhfarm-site-footer { padding: 34px 22px 18px; }
+    .bhfarm-site-footer__inner { display: block; width: min(100%, 700px); }
+    .bhfarm-footer-column { border-bottom: 1px solid rgb(255 255 255 / 18%); }
+    .bhfarm-footer-column > summary { display: flex; min-height: 58px; align-items: center; justify-content: space-between; cursor: pointer; }
+    .bhfarm-footer-column--brand > summary { display: none; }
+    .bhfarm-footer-column > summary::after { content: "+"; color: #8ee0d1; font: 400 26px/1 system-ui, sans-serif; }
+    .bhfarm-footer-column[open] > summary::after { content: "−"; }
+    .bhfarm-footer-column__content { padding: 0 0 22px; }
+    .bhfarm-footer-column--brand .bhfarm-footer-column__content { display: flex; justify-content: center; padding: 14px 0 18px; }
+    .bhfarm-footer-column--brand .bhfarm-footer-slogan { display: none; }
+    .bhfarm-footer-brand { justify-content: center; margin: 0; }
+    .bhfarm-footer-brand img { height: 72px; }
+    .bhfarm-footer-links, .bhfarm-footer-contact { margin-top: 0; }
+    .bhfarm-footer-copyright { margin-top: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bhfarm-final-cta { background-attachment: scroll; } .bhfarm-footer-links a, .bhfarm-footer-contact a { transition: none; } }
+  .bhfarm-line-qr-lightbox { position: fixed; width: min(560px, 92vw); max-width: 92vw; max-height: 92vh; overflow: visible; padding: 18px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 18px 64px rgb(0 0 0 / 40%); }
+  .bhfarm-line-qr-lightbox::backdrop { background: rgb(3 15 24 / 78%); backdrop-filter: blur(4px); }
+  .bhfarm-line-qr-lightbox img { display: block; width: min(100%, 518px); max-height: 84vh; height: auto; margin: 0 auto; object-fit: contain; }
+  .bhfarm-line-qr-lightbox__close { position: absolute; top: 8px; right: 8px; z-index: 1; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--border-color); border-radius: 50%; background: #fff; color: var(--color-primary); font: 500 30px/1 system-ui, sans-serif; cursor: pointer; }
+  .bhfarm-line-qr-lightbox__close:hover { background: var(--bg-aqua); }
+  .bhfarm-line-qr-lightbox__close:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
   @media (max-width: 768px) { .bhfarm-contact-options { gap: 16px; } .bhfarm-contact-card { gap: 16px; padding: 22px; } .bhfarm-contact-qr-link { flex-basis: 120px; } }
-  @media (max-width: 560px) { .bhfarm-contact-section { padding: 54px 18px; } .bhfarm-contact-heading { margin-bottom: 26px; } .bhfarm-contact-options { grid-template-columns: 1fr; } .bhfarm-contact-card { min-height: 0; } .bhfarm-contact-card--line { align-items: flex-start; } .bhfarm-contact-qr-link { flex-basis: 112px; } .bhfarm-contact-map { margin-top: 42px; } .bhfarm-contact-map__heading { margin-bottom: 18px; } .bhfarm-contact-map__heading p { font-size: 13px; } }
+  @media (max-width: 560px) { .bhfarm-contact-section { padding: 54px 18px; } .bhfarm-contact-heading { margin-bottom: 26px; } .bhfarm-contact-options { grid-template-columns: 1fr; } .bhfarm-contact-card { min-height: 0; } .bhfarm-contact-card--line { align-items: flex-start; } .bhfarm-contact-qr-link { flex-basis: 112px; } .bhfarm-contact-map { margin-top: 42px; } .bhfarm-contact-map__heading { margin-bottom: 18px; } .bhfarm-contact-map__heading p { font-size: 13px; } .bhfarm-line-qr-lightbox { padding: 14px; } }
   .elementor-element-c7345d2 .elementor-heading-title {
     font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
     font-size: clamp(36px, 4.6vw, 68px);
@@ -732,7 +849,7 @@ const courseHeader = `
     .bhfarm-course-header__inner { grid-template-columns: 90px minmax(0, 1fr) 120px; padding-right: 20px; padding-left: 20px; }
     .bhfarm-course-header__brand img { height: 84px; }
     .bhfarm-course-nav__item { padding-right: 12px; padding-left: 12px; font-size: 16px; }
-    .bhfarm-course-nav__booking { min-height: 42px; margin-left: 10px; padding: 0 18px; font-size: 15px; }
+    .bhfarm-course-nav__booking { min-height: 44px; margin-left: 10px; padding: 0 18px; font-size: 17px; }
     .bhfarm-course-header__contact,
     .bhfarm-course-header__contact img { width: 112px; }
   }
@@ -824,7 +941,7 @@ const courseHeader = `
       background: var(--bg-dark);
       box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
     }
-    .bhfarm-course-menu__panel a { padding: 12px; color: #fff; font-size: 15px; font-weight: 700; }
+    .bhfarm-course-menu__panel a { padding: 12px; color: #fff; font-size: 17px; font-weight: 700; }
     .bhfarm-course-menu__panel a:hover { background: rgb(255 255 255 / 10%); }
     .bhfarm-course-menu__panel .bhfarm-course-menu__booking { margin-top: 4px; border-radius: 999px; background: var(--btn-primary-bg); text-align: center; }
   }
@@ -845,5 +962,68 @@ const pageWithLearningModules = pageWithMap.replace("<!-- BH_FARM_LEARNING_SECTI
 const pageWithHeroSlider = pageWithLearningModules.replace("<!-- BH_FARM_HERO_SLIDER_SLOT -->", heroSliderMarkup);
 const contactMapMarkup = googleMapsEmbedMarkup.replace('title="แผนที่สวนนกฟาร์มม้า BH FARM"', 'title="แผนที่สถานที่จัดอบรม ณ ฟาร์ม BH FARM"');
 const pageWithContactMap = pageWithHeroSlider.replace("<!-- BH_FARM_CONTACT_MAP_SLOT -->", contactMapMarkup);
+const footerMarkup = `<footer class="bhfarm-site-footer" aria-label="ข้อมูลติดต่อและลิงก์ BH FARM">
+  <div class="bhfarm-site-footer__inner">
+    <details class="bhfarm-footer-column bhfarm-footer-column--brand" open>
+      <summary>BH FARM</summary>
+      <div class="bhfarm-footer-column__content">
+        <a class="bhfarm-footer-brand" href="https://bh-farm.com/" aria-label="BH FARM หน้าหลัก">
+          <img src="${bhFarmLogo.src}" alt="BH FARM" width="120" height="90" loading="lazy" decoding="async" />
+        </a>
+        <p class="bhfarm-footer-slogan">Practical aquaculture, built on real farm experience.</p>
+      </div>
+    </details>
+    <details class="bhfarm-footer-column" open>
+      <summary>หัวข้อในหน้านี้</summary>
+      <div class="bhfarm-footer-column__content">
+        <ul class="bhfarm-footer-links">
+          <li><a href="#bhfarm-details-title">รายละเอียดการอบรม</a></li>
+          <li><a href="#learning-content">เนื้อหาหลักสูตร</a></li>
+          <li><a href="#why-bhfarm">ทำไมต้องเรียนกับ BH FARM</a></li>
+          <li><a href="#bhfarm-experience-title">เรียนรู้จากฟาร์มเลี้ยงปลาจริง</a></li>
+          <li><a href="#course-audience">คอร์สนี้เหมาะกับใคร?</a></li>
+          <li><a href="#bhfarm-event-gallery">ภาพบรรยากาศการอบรมที่ผ่านมา</a></li>
+          <li><a href="#contact-us">ติดต่อสำรองที่นั่ง</a></li>
+          <li><a href="#bhfarm-final-cta">จองที่นั่งกับ BH FARM</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="bhfarm-footer-column" open>
+      <summary>ติดต่อเรา</summary>
+      <div class="bhfarm-footer-column__content">
+        <ul class="bhfarm-footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.6-.8L4 20l1.2-3.7A7.2 7.2 0 0 1 4 12c0-4.2 3.6-7.5 8-7.5s8 3.1 8 7Z"/><path d="M8 10.2c.7 2 2.1 3.4 4.2 4.2l1.1-1.1 2 .7-.2 1.8c-4.3.5-8.9-4.1-8.4-8.4l1.8-.2.7 2-1.2 1Z"/></svg>
+            <a href="${lineBookingUrl}">LINE Official Account</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8h2.8l1.1 4.4-1.8 1.5a15 15 0 0 0 5.6 5.6l1.5-1.8 4.4 1.1v2.8a2 2 0 0 1-2.2 2 16.4 16.4 0 0 1-13.4-13.4 2 2 0 0 1 2-2.2Z"/></svg>
+            <a href="tel:+66944296915">094-429-6915</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.1-7 11-7 11s-7-5.9-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            <a href="https://maps.app.goo.gl/B4LPju86AiwMcRJs7" target="_blank" rel="noopener noreferrer">สวนนกฟาร์มม้า BH FARM, เลาขวัญ จ.กาญจนบุรี</a>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <div class="bhfarm-footer-copyright">© 2026 BH FARM ASIA CO., LTD.</div>
+  <script>
+    (() => {
+      const columns = document.querySelectorAll(".bhfarm-footer-column");
+      const desktop = window.matchMedia("(min-width: 901px)");
+      const syncFooterColumns = () => columns.forEach((column) => {
+        column.open = desktop.matches || column.classList.contains("bhfarm-footer-column--brand");
+      });
+      syncFooterColumns();
+      desktop.addEventListener?.("change", syncFooterColumns);
+    })();
+  </script>
+</footer>`;
+const footerStart = pageWithContactMap.lastIndexOf("<footer");
+const footerEnd = pageWithContactMap.indexOf("</footer>", footerStart) + "</footer>".length;
+if (footerStart < 0 || footerEnd < "</footer>".length) throw new Error("Could not locate the template footer.");
+const pageWithFooter = pageWithContactMap.slice(0, footerStart) + footerMarkup + pageWithContactMap.slice(footerEnd);
 ---
-<Fragment set:html={pageWithContactMap} />
+<Fragment set:html={pageWithFooter} />
