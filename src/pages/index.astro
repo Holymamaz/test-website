@@ -121,9 +121,9 @@ const learningSectionMarkup = `
 </section>`;
 
 const whyUsCards = [
-  { image: "/why-bhfarm/learning-at-a-real-farm.svg", alt: "ภาพประกอบการเรียนรู้จากฟาร์มเลี้ยงปลาจริง", title: "เรียนรู้จากฟาร์มที่เลี้ยงจริง", description: "ไม่ใช่แค่ทฤษฎีในห้องเรียน แต่เรียนรู้จากฟาร์มที่ลงมือเลี้ยงปลาจริง เห็นขั้นตอนการทำงาน ปัญหาที่พบ และวิธีจัดการจากประสบการณ์ตรง" },
-  { image: "/why-bhfarm/understand-real-equipment.svg", alt: "ภาพประกอบบ่อเลี้ยงปลา ระบบกรอง และอุปกรณ์จริง", title: "เข้าใจระบบผ่านอุปกรณ์จริง", description: "เรียนรู้การทำงานของบ่อเลี้ยง ระบบกรอง ระบบหมุนเวียนน้ำ และอุปกรณ์ต่าง ๆ ที่ใช้งานจริงในฟาร์ม เข้าใจการทำงานของแต่ละส่วน ไม่ใช่แค่เรียนจากภาพประกอบ" },
-  { image: "/why-bhfarm/learn-step-by-step.svg", alt: "ภาพประกอบการเรียนรู้การเลี้ยงปลาอย่างเป็นขั้นตอน", title: "เรียนรู้เป็นขั้นตอน นำไปทำได้จริง", description: "เข้าใจตั้งแต่การวางแผน เตรียมบ่อ จัดการคุณภาพน้ำ ไปจนถึงการดูแลปลา เรียนรู้แนวทางที่สามารถนำไปปรับใช้กับฟาร์มของตัวเองได้" },
+  { image: "/why-bhfarm/why-learn-from-real-farm.webp", alt: "บ่อเลี้ยงปลาจริงหลายบ่อภายในฟาร์ม BH FARM", title: "เรียนรู้จากฟาร์มที่เลี้ยงจริง", description: "ไม่ใช่แค่ทฤษฎีในห้องเรียน แต่เรียนรู้จากฟาร์มที่ลงมือเลี้ยงปลาจริง เห็นขั้นตอนการทำงาน ปัญหาที่พบ และวิธีจัดการจากประสบการณ์ตรง" },
+  { image: "/why-bhfarm/why-practical-fish-farm-consulting.webp", alt: "ผู้เชี่ยวชาญให้คำแนะนำการเลี้ยงปลาแก่ผู้เข้าอบรมที่บ่อจริง", title: "เข้าใจระบบผ่านอุปกรณ์จริง", description: "เรียนรู้การทำงานของบ่อเลี้ยง ระบบกรอง ระบบหมุนเวียนน้ำ และอุปกรณ์ต่าง ๆ ที่ใช้งานจริงในฟาร์ม เข้าใจการทำงานของแต่ละส่วน ไม่ใช่แค่เรียนจากภาพประกอบ" },
+  { image: "/why-bhfarm/why-large-fish-farm-pond.webp", alt: "ภาพมุมกว้างของบ่อปลาและระบบฟาร์มเลี้ยงปลา BH FARM", title: "เรียนรู้เป็นขั้นตอน นำไปทำได้จริง", description: "เข้าใจตั้งแต่การวางแผน เตรียมบ่อ จัดการคุณภาพน้ำ ไปจนถึงการดูแลปลา เรียนรู้แนวทางที่สามารถนำไปปรับใช้กับฟาร์มของตัวเองได้" },
 ];
 const whyUsSectionMarkup = `
 <section class="bhfarm-why-section" id="why-bhfarm" aria-labelledby="bhfarm-why-title">
@@ -147,27 +147,67 @@ const whyUsSectionMarkup = `
   </div>
 </section>`;
 
-const mastheadMarker = snapshot.indexOf("id=masthead");
-const oldHeaderStart = snapshot.lastIndexOf("<header", mastheadMarker);
-const oldHeaderClosing = snapshot.indexOf("</header>", mastheadMarker);
-const bodyOpening = snapshot.indexOf("<body");
-const bodyOpeningEnd = snapshot.indexOf(">", bodyOpening) + 1;
+const audienceGroups = [
+  { image: "/course-audience/audience-beginner-fish-farming.svg", alt: "ภาพประกอบผู้เริ่มต้นเรียนรู้การเลี้ยงปลาจากบ่อจริง", title: "ผู้เริ่มต้นที่สนใจเลี้ยงปลา", intro: "สำหรับผู้ที่ยังไม่มีประสบการณ์ หรือกำลังสนใจเริ่มต้นเลี้ยงปลา", benefit: "เรียนรู้พื้นฐาน เทคนิค และสิ่งที่ควรเตรียมก่อนเริ่มเลี้ยง เข้าใจข้อควรระวัง เพื่อเริ่มต้นได้อย่างมั่นใจและลดข้อผิดพลาดที่ไม่จำเป็น" },
+  { image: "/course-audience/audience-planned-fish-farm.svg", alt: "ภาพประกอบการวางแผนออกแบบฟาร์มและระบบบ่อเลี้ยงปลา", title: "ผู้ที่วางแผนทำฟาร์มปลาเป็นอาชีพ", intro: "สำหรับผู้ที่กำลังวางแผนลงทุน สร้างบ่อ หรือพัฒนาฟาร์มเลี้ยงปลาในอนาคต", benefit: "เห็นตัวอย่างฟาร์มและระบบที่ใช้งานจริง เรียนรู้แนวทางจัดวางบ่อ ระบบกรอง และอุปกรณ์ เพื่อประกอบการออกแบบและวางแผนฟาร์มของตัวเอง" },
+  { image: "/course-audience/audience-current-fish-farmer.svg", alt: "ภาพประกอบเกษตรกรทบทวนระบบและการจัดการฟาร์มปลา", title: "เกษตรกรผู้เลี้ยงปลาอยู่แล้ว", intro: "สำหรับผู้ที่มีฟาร์มหรือประสบการณ์เลี้ยงปลา และต้องการพัฒนาระบบให้มีประสิทธิภาพยิ่งขึ้น", benefit: "เปิดมุมมองจากการเยี่ยมชมฟาร์มจริง แลกเปลี่ยนประสบการณ์ และเรียนรู้แนวทางจัดการรูปแบบอื่น เพื่อนำไปเปรียบเทียบและปรับปรุงฟาร์มของตัวเอง" },
+];
+const audienceSectionMarkup = `
+<section class="bhfarm-audience-section" id="course-audience" aria-labelledby="bhfarm-audience-title">
+  <div class="bhfarm-audience-inner">
+    <header class="bhfarm-audience-heading">
+      <span class="bhfarm-section-eyebrow">เหมาะสำหรับผู้สนใจทุกระดับ</span>
+      <h2 id="bhfarm-audience-title">คอร์สนี้เหมาะกับใคร?</h2>
+      <p>ไม่ว่าคุณกำลังเริ่มต้น วางแผนทำฟาร์ม หรืออยากต่อยอดจากประสบการณ์ที่มี</p>
+    </header>
+    <div class="bhfarm-audience-grid">
+      ${audienceGroups.map((group, index) => `
+      <article class="bhfarm-audience-card">
+        <div class="bhfarm-audience-card__image-wrap">
+          <img src="${group.image}" alt="${group.alt}" width="1200" height="750" loading="lazy" decoding="async" />
+        </div>
+        <div class="bhfarm-audience-card__body">
+          <h3><span class="bhfarm-audience-card__number">0${index + 1}</span>${group.title}</h3>
+          <p class="bhfarm-audience-card__intro">${group.intro}</p>
+          <h4>สิ่งที่จะได้รับ</h4>
+          <p>${group.benefit}</p>
+        </div>
+      </article>`).join("")}
+    </div>
+  </div>
+</section>`;
+
+const faviconMarkup = `<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+<meta name="theme-color" content="#0B3558" />`;
+const snapshotForPage = snapshot
+  .replace(/<link\b(?=[^>]*\brel=["']?(?:shortcut\s+)?icon\b)[^>]*>/gi, "")
+  .replace("</head>", `${faviconMarkup}</head>`);
+
+const mastheadMarker = snapshotForPage.indexOf("id=masthead");
+const oldHeaderStart = snapshotForPage.lastIndexOf("<header", mastheadMarker);
+const oldHeaderClosing = snapshotForPage.indexOf("</header>", mastheadMarker);
+const bodyOpening = snapshotForPage.indexOf("<body");
+const bodyOpeningEnd = snapshotForPage.indexOf(">", bodyOpening) + 1;
 
 if (mastheadMarker < 0 || oldHeaderStart < 0 || oldHeaderClosing < 0 || bodyOpeningEnd < 1) {
   throw new Error("Could not locate the saved page header and body.");
 }
 
 const heroSectionOpen = '<div class="elementor-element elementor-element-2cb5f4f e-flex e-con-boxed e-con e-parent e-lazyloaded" data-id=2cb5f4f data-element_type=container data-e-type=container data-settings=\'{"background_background":"classic"}\'>';
-const experienceSectionStart = snapshot.indexOf('class="elementor-element elementor-element-24c68a1');
-const experienceSectionEnd = snapshot.indexOf('class="elementor-element elementor-element-3565d7f', experienceSectionStart);
+const experienceSectionStart = snapshotForPage.indexOf('class="elementor-element elementor-element-24c68a1');
+const experienceSectionEnd = snapshotForPage.indexOf('<div class="elementor-element elementor-element-3565d7f', experienceSectionStart);
 if (experienceSectionStart < 0 || experienceSectionEnd < 0) {
   throw new Error("Could not locate the farm experience banner in the saved page.");
 }
-const experienceBanner = snapshot.slice(experienceSectionStart, experienceSectionEnd)
+const experienceBanner = snapshotForPage.slice(experienceSectionStart, experienceSectionEnd)
   .replace("Explore The World", "เรียนรู้จากฟาร์มเลี้ยงปลาจริง")
   .replace("Diremit mundi mare undae nunc mixtam tanto sibi. Nubes unda concordi. Fert his. Recessit mentes praecipites locum caligine sui egens erat. Silvas caeli regna.", "เรียนรู้จากฟาร์มที่ลงมือเลี้ยงปลาจริง เห็นขั้นตอนการทำงาน เข้าใจระบบและวิธีจัดการจากประสบการณ์ตรง พร้อมนำความรู้ไปปรับใช้กับฟาร์มของคุณ")
   .replace("<span class=elementor-button-text>Learn More</span>", "<span class=elementor-button-text>ติดต่อเรา</span>");
-const pageWithExperienceBanner = snapshot.slice(0, experienceSectionStart) + experienceBanner + snapshot.slice(experienceSectionEnd);
+const pageWithExperienceBanner = snapshotForPage.slice(0, experienceSectionStart) + experienceBanner + audienceSectionMarkup + snapshotForPage.slice(experienceSectionEnd);
 const pageWithHeroSlot = pageWithExperienceBanner.replace(heroSectionOpen, `${heroSectionOpen}<!-- BH_FARM_HERO_SLIDER_SLOT -->`);
 
 const courseHeader = `
@@ -399,6 +439,21 @@ const courseHeader = `
   .bhfarm-why-card__body { padding: 23px 23px 26px; }
   .bhfarm-why-card__body h3 { margin: 0 0 10px; color: var(--color-primary); font-size: clamp(19px, 1.8vw, 23px); font-weight: 850; line-height: 1.55; }
   .bhfarm-why-card__body p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.85; }
+  .bhfarm-audience-section { padding: clamp(64px, 8vw, 108px) 24px; background: var(--bg-main); }
+  .bhfarm-audience-inner { width: min(100%, 1180px); margin: 0 auto; }
+  .bhfarm-audience-heading { max-width: 800px; margin: 0 auto 42px; text-align: center; }
+  .bhfarm-audience-heading h2 { margin: 0 0 10px; color: var(--color-primary); font-size: clamp(30px, 4vw, 44px); font-weight: 850; line-height: 1.4; text-wrap: balance; }
+  .bhfarm-audience-heading p { margin: 0; color: var(--text-secondary); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.8; }
+  .bhfarm-audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .bhfarm-audience-card { min-width: 0; overflow: hidden; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+  .bhfarm-audience-card__image-wrap { overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-aqua); }
+  .bhfarm-audience-card__image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bhfarm-audience-card__body { padding: 22px 22px 25px; }
+  .bhfarm-audience-card__body h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 10px; color: var(--color-primary); font-size: clamp(18px, 1.7vw, 21px); font-weight: 850; line-height: 1.55; }
+  .bhfarm-audience-card__number { flex: 0 0 auto; color: var(--color-secondary); font-size: 15px; font-weight: 850; letter-spacing: .04em; }
+  .bhfarm-audience-card__body p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.85; }
+  .bhfarm-audience-card__body .bhfarm-audience-card__intro { margin-bottom: 17px; color: var(--text-primary); }
+  .bhfarm-audience-card__body h4 { margin: 0 0 6px; color: var(--color-secondary); font-size: 14px; font-weight: 800; }
   .elementor-element-c7345d2 .elementor-heading-title {
     font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
     font-size: clamp(36px, 4.6vw, 68px);
@@ -441,6 +496,8 @@ const courseHeader = `
     .bhfarm-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .bhfarm-module-card__body { padding: 18px 18px 21px; }
     .bhfarm-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bhfarm-audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bhfarm-audience-card__body { padding: 18px; }
     .bhfarm-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bhfarm-detail-card { min-height: 140px; padding: 22px 14px; }
     .bhfarm-detail-card:nth-child(3) { border-left: 0; }
@@ -459,6 +516,10 @@ const courseHeader = `
     .bhfarm-why-grid { grid-template-columns: 1fr; gap: 18px; }
     .bhfarm-why-card__body { padding: 19px 18px 22px; }
     .bhfarm-why-card__body p { font-size: 14px; }
+    .bhfarm-audience-section { padding: 58px 18px; }
+    .bhfarm-audience-heading { margin-bottom: 28px; }
+    .bhfarm-audience-grid { grid-template-columns: 1fr; gap: 18px; }
+    .bhfarm-audience-card__body { padding: 19px 18px 22px; }
     .bhfarm-details-section { padding: 58px 18px; }
     .bhfarm-details-heading { margin-bottom: 26px; }
     .bhfarm-details-grid { grid-template-columns: 1fr; margin-bottom: 28px; }
