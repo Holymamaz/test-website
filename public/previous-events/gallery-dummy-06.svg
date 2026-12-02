@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ภาพตัวอย่างบรรยากาศการอบรม 06</title>
+<desc id="desc">ภาพประกอบชั่วคราวสำหรับแทนที่ด้วยภาพจริงจากกิจกรรมอบรม BH FARM</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce8d5"/><stop offset="1" stop-color="#f5f8f2"/></linearGradient><linearGradient id="pond" x2="0" y2="1"><stop stop-color="#188b87"/><stop offset="1" stop-color="#0b3558"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<circle cx="960" cy="160" r="76" fill="#e0be61" opacity=".7"/>
+<path d="M0 390 Q180 335 350 390 T700 375 T1200 400 V800 H0Z" fill="#b7d6c9"/>
+<path d="M0 475 Q210 420 420 475 T840 465 T1200 480 V800 H0Z" fill="url(#pond)"/>
+<path d="M0 475 Q210 420 420 475 T840 465 T1200 480" fill="none" stroke="#f3f7ed" stroke-width="16" opacity=".85"/>
+<rect x="210" y="265" width="290" height="218" rx="22" fill="#f6fbfa" opacity=".94"/>
+<rect x="238" y="292" width="234" height="160" rx="15" fill="url(#pond)"/>
+<path d="M255 365 Q300 345 345 365 T435 365" fill="none" stroke="#e0be61" stroke-width="12" stroke-linecap="round"/>
+<path d="M310 407 Q350 371 390 407 Q350 443 310 407Z" fill="#f5fbf9"/><circle cx="367" cy="402" r="5" fill="#0b3558"/>
+<rect x="560" y="310" width="105" height="175" rx="17" fill="#f7fbf8" opacity=".92"/><path d="M581 344h63m-63 31h63m-63 31h63m-63 31h63" stroke="#188b87" stroke-width="10" stroke-linecap="round"/>
+<path d="M0 650 Q300 610 600 650 T1200 645" fill="none" stroke="#fff" stroke-width="4" opacity=".23"/>
+<rect x="40" y="38" width="235" height="58" rx="29" fill="#0b3558" opacity=".82"/>
+<text x="157" y="76" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="2">PHOTO 06</text>
+<text x="600" y="745" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="28" font-weight="700">ภาพตัวอย่าง — เปลี่ยนเป็นภาพจริงได้</text>
+</svg>

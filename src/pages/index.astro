@@ -208,7 +208,91 @@ const experienceBanner = snapshotForPage.slice(experienceSectionStart, experienc
   .replace("Diremit mundi mare undae nunc mixtam tanto sibi. Nubes unda concordi. Fert his. Recessit mentes praecipites locum caligine sui egens erat. Silvas caeli regna.", "เรียนรู้จากฟาร์มที่ลงมือเลี้ยงปลาจริง เห็นขั้นตอนการทำงาน เข้าใจระบบและวิธีจัดการจากประสบการณ์ตรง พร้อมนำความรู้ไปปรับใช้กับฟาร์มของคุณ")
   .replace("<span class=elementor-button-text>Learn More</span>", "<span class=elementor-button-text>ติดต่อเรา</span>");
 const pageWithExperienceBanner = snapshotForPage.slice(0, experienceSectionStart) + experienceBanner + audienceSectionMarkup + snapshotForPage.slice(experienceSectionEnd);
-const pageWithHeroSlot = pageWithExperienceBanner.replace(heroSectionOpen, `${heroSectionOpen}<!-- BH_FARM_HERO_SLIDER_SLOT -->`);
+const previousEventPhotos = [
+  { src: "/previous-events/previous-event-farm-pond-instruction.webp", alt: "วิทยากรอธิบายการดูแลบ่อปลาให้ผู้เข้าอบรมที่ BH FARM", width: 1288, height: 804 },
+  { src: "/previous-events/previous-event-training-group-by-pond.webp", alt: "ผู้เข้าอบรมร่วมชมบ่อปลาและเรียนรู้การเลี้ยงปลาที่ BH FARM", width: 756, height: 770 },
+  { src: "/previous-events/previous-event-farm-system-talk.webp", alt: "วิทยากรใช้โทรโข่งบรรยายระบบบ่อเลี้ยงปลาแก่ผู้เข้าอบรม", width: 756, height: 770 },
+  { src: "/previous-events/previous-event-classroom-session.webp", alt: "ผู้เข้าร่วมอบรมนั่งฟังบรรยายเรื่องการเลี้ยงปลาในห้องเรียน", width: 758, height: 436 },
+];
+const previousEventCarouselMarkup = `<section class="bhfarm-event-carousel" aria-label="แกลเลอรีภาพบรรยากาศการอบรมที่ผ่านมา">
+  <div class="bhfarm-event-carousel__inner">
+    <h2 class="bhfarm-event-carousel__title">ภาพบรรยากาศการอบรมที่ผ่านมา</h2>
+    <div class="bhfarm-event-carousel__controls" aria-label="ควบคุมแกลเลอรี">
+      <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="previous" aria-label="ดูภาพก่อนหน้า">‹</button>
+      <button class="bhfarm-event-carousel__arrow" type="button" data-gallery-direction="next" aria-label="ดูภาพถัดไป">›</button>
+    </div>
+    <div class="bhfarm-event-carousel__viewport" tabindex="0" aria-roledescription="carousel" aria-label="ภาพกิจกรรมอบรม 14 ภาพ">
+      <div class="bhfarm-event-carousel__track">
+        ${Array.from({ length: 14 }, (_, index) => {
+          const number = String(index + 1).padStart(2, "0");
+          return `<figure class="bhfarm-event-carousel__slide" aria-label="ภาพที่ ${index + 1} จาก 14">
+            <img src="/previous-events/gallery-dummy-${number}.svg" alt="ภาพตัวอย่าง ${number} สำหรับเปลี่ยนเป็นภาพบรรยากาศการอบรม BH FARM" width="1200" height="800" loading="lazy" decoding="async" />
+            <figcaption>ภาพบรรยากาศการอบรม ${number}</figcaption>
+          </figure>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="bhfarm-event-carousel__pagination" aria-label="เลือกภาพในแกลเลอรี">
+      ${Array.from({ length: 14 }, (_, index) => `<button type="button" data-gallery-slide="${index}" aria-label="ไปยังภาพที่ ${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const gallery = document.querySelector(".bhfarm-event-carousel");
+    if (!gallery) return;
+    const viewport = gallery.querySelector(".bhfarm-event-carousel__viewport");
+    const slides = [...gallery.querySelectorAll(".bhfarm-event-carousel__slide")];
+    const dots = [...gallery.querySelectorAll("[data-gallery-slide]")];
+    const moveTo = (index) => slides[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+    gallery.querySelectorAll("[data-gallery-direction]").forEach((button) => button.addEventListener("click", () => {
+      const current = Math.round(viewport.scrollLeft / (slides[0].getBoundingClientRect().width + 20));
+      moveTo((current + (button.dataset.galleryDirection === "next" ? 1 : -1) + slides.length) % slides.length);
+    }));
+    dots.forEach((dot) => dot.addEventListener("click", () => moveTo(Number(dot.dataset.gallerySlide))));
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const index = slides.indexOf(entry.target);
+      dots.forEach((dot, dotIndex) => dotIndex === index ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current"));
+    }), { root: viewport, threshold: 0.65 });
+    slides.forEach((slide) => observer.observe(slide));
+  })();
+</script>`;
+const updateUpcomingSection = (html: string) => {
+  const markerIndex = html.indexOf("data-id=3565d7f");
+  const sectionStart = html.lastIndexOf("<div", markerIndex);
+  if (markerIndex < 0 || sectionStart < 0) throw new Error("Could not locate the previous-events section.");
+
+  const divTags = /<\/?div\b[^>]*>/gi;
+  divTags.lastIndex = sectionStart;
+  let depth = 0;
+  let sectionEnd = -1;
+  let match: RegExpExecArray | null;
+  while ((match = divTags.exec(html))) {
+    if (match[0].startsWith("</")) depth -= 1;
+    else depth += 1;
+    if (depth === 0) {
+      sectionEnd = divTags.lastIndex;
+      break;
+    }
+  }
+  if (sectionEnd < 0) throw new Error("Could not find the end of the previous-events section.");
+
+  const section = html.slice(sectionStart, sectionEnd)
+    .replace("Upcoming Tours &amp; Destination", "บรรยากาศการอบรมที่ผ่านมา")
+    .replace("Fuerat aestu carentem habentia spectent tonitrua mutastis locavit liberioris. Sinistra possedit litora ut nabataeaque. Setucant coepyterunt perveniunt animal! Concordi aurea nabataeaque seductaque constaque cepit sublime flexi nullus.", "เปิดวงพูดคุย ถามคำถามจากสถานการณ์จริง และแบ่งปันประสบการณ์กับวิทยากรและผู้เข้าอบรม เพื่อเรียนรู้จากมุมมองที่หลากหลาย")
+    .replace("<span class=elementor-button-text>Learn More</span>", "<span class=elementor-button-text>จองที่นั่ง</span>");
+  let photoIndex = 0;
+  const sectionWithPhotos = section.replace(/<img\b[^>]*>/gi, () => {
+    const photo = previousEventPhotos[photoIndex++];
+    if (!photo) return "";
+    return `<img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" />`;
+  });
+  if (photoIndex !== previousEventPhotos.length) throw new Error("Could not replace all previous-event photos.");
+  return html.slice(0, sectionStart) + sectionWithPhotos + previousEventCarouselMarkup + html.slice(sectionEnd);
+};
+const pageWithUpcomingGallery = updateUpcomingSection(pageWithExperienceBanner);
+const pageWithHeroSlot = pageWithUpcomingGallery.replace(heroSectionOpen, `${heroSectionOpen}<!-- BH_FARM_HERO_SLIDER_SLOT -->`);
 
 const courseHeader = `
 <header class="bhfarm-course-header">
@@ -287,6 +371,16 @@ const courseHeader = `
     content: none;
   }
   .bhfarm-course-nav__item--last { border-right: 0; }
+  .bhfarm-course-header .bhfarm-course-nav__item:hover,
+  .bhfarm-course-header .bhfarm-course-nav__item:focus-visible,
+  .bhfarm-course-header .bhfarm-course-nav__item:active,
+  .bhfarm-course-menu__panel a:not(.bhfarm-course-nav__booking):hover,
+  .bhfarm-course-menu__panel a:not(.bhfarm-course-nav__booking):focus-visible,
+  .bhfarm-course-menu__panel a:not(.bhfarm-course-nav__booking):active {
+    color: #fff !important;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 70%);
+  }
+  .bhfarm-course-header .bhfarm-course-nav__item:hover { border-radius: 6px; background: rgb(8 38 63 / 48%); }
   .bhfarm-course-nav__booking {
     display: inline-flex;
     align-items: center;
@@ -439,7 +533,7 @@ const courseHeader = `
   .bhfarm-why-card__body { padding: 23px 23px 26px; }
   .bhfarm-why-card__body h3 { margin: 0 0 10px; color: var(--color-primary); font-size: clamp(19px, 1.8vw, 23px); font-weight: 850; line-height: 1.55; }
   .bhfarm-why-card__body p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.85; }
-  .bhfarm-audience-section { padding: clamp(64px, 8vw, 108px) 24px; background: var(--bg-main); }
+  .bhfarm-audience-section { padding: clamp(48px, 5vw, 72px) 24px; background: var(--bg-secondary); }
   .bhfarm-audience-inner { width: min(100%, 1180px); margin: 0 auto; }
   .bhfarm-audience-heading { max-width: 800px; margin: 0 auto 42px; text-align: center; }
   .bhfarm-audience-heading h2 { margin: 0 0 10px; color: var(--color-primary); font-size: clamp(30px, 4vw, 44px); font-weight: 850; line-height: 1.4; text-wrap: balance; }
@@ -454,6 +548,24 @@ const courseHeader = `
   .bhfarm-audience-card__body p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.85; }
   .bhfarm-audience-card__body .bhfarm-audience-card__intro { margin-bottom: 17px; color: var(--text-primary); }
   .bhfarm-audience-card__body h4 { margin: 0 0 6px; color: var(--color-secondary); font-size: 14px; font-weight: 800; }
+  #post-4 .elementor-element-3565d7f { background: var(--bg-aqua); --padding-top: clamp(48px, 5vw, 72px) !important; --padding-bottom: clamp(56px, 6vw, 78px) !important; }
+  .bhfarm-event-carousel { padding: clamp(46px, 6vw, 76px) 24px; background: var(--bg-secondary); }
+  .bhfarm-event-carousel__inner { width: min(100%, 1180px); margin: 0 auto; }
+  .bhfarm-event-carousel__title { margin: 0; color: var(--color-primary); font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif; font-size: clamp(25px, 3.4vw, 38px); font-weight: 850; line-height: 1.4; text-align: center; }
+  .bhfarm-event-carousel__controls { display: flex; justify-content: flex-end; gap: 10px; margin: 0 0 14px; }
+  .bhfarm-event-carousel__arrow { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--border-color); border-radius: 50%; background: var(--card-bg); color: var(--color-primary); font: 700 30px/1 system-ui, sans-serif; cursor: pointer; box-shadow: var(--card-shadow); }
+  .bhfarm-event-carousel__arrow:hover, .bhfarm-event-carousel__arrow:focus-visible { border-color: var(--color-secondary); background: var(--color-secondary); color: #fff; }
+  .bhfarm-event-carousel__viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--color-secondary) transparent; }
+  .bhfarm-event-carousel__track { display: flex; gap: 20px; padding: 2px 0 14px; }
+  .bhfarm-event-carousel__slide { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 0; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--card-border); border-radius: 14px; background: var(--bg-aqua); box-shadow: var(--card-shadow); scroll-snap-align: start; }
+  .bhfarm-event-carousel__slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bhfarm-event-carousel__slide figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 30px 16px 14px; background: linear-gradient(transparent, rgb(8 38 63 / 76%)); color: #fff; font: 700 14px/1.5 "Noto Sans Thai", "Noto Sans", sans-serif; }
+  .bhfarm-event-carousel__pagination { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding: 12px 4px 4px; }
+  .bhfarm-event-carousel__pagination button { flex: 0 0 auto; width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #b7c8d0; cursor: pointer; }
+  .bhfarm-event-carousel__pagination button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--color-secondary); }
+  .bhfarm-event-carousel__arrow:focus-visible, .bhfarm-event-carousel__pagination button:focus-visible, .bhfarm-event-carousel__viewport:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+  @media (max-width: 768px) { .bhfarm-event-carousel__slide { flex-basis: calc((100% - 20px) / 2); } }
+  @media (max-width: 520px) { .bhfarm-event-carousel { padding: 42px 18px; } .bhfarm-event-carousel__slide { flex-basis: 88%; } .bhfarm-event-carousel__controls { margin-top: 14px; } }
   .elementor-element-c7345d2 .elementor-heading-title {
     font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
     font-size: clamp(36px, 4.6vw, 68px);
@@ -516,10 +628,11 @@ const courseHeader = `
     .bhfarm-why-grid { grid-template-columns: 1fr; gap: 18px; }
     .bhfarm-why-card__body { padding: 19px 18px 22px; }
     .bhfarm-why-card__body p { font-size: 14px; }
-    .bhfarm-audience-section { padding: 58px 18px; }
+    .bhfarm-audience-section { padding: 48px 18px 40px; }
     .bhfarm-audience-heading { margin-bottom: 28px; }
     .bhfarm-audience-grid { grid-template-columns: 1fr; gap: 18px; }
     .bhfarm-audience-card__body { padding: 19px 18px 22px; }
+    #post-4 .elementor-element-3565d7f { --padding-top: 42px !important; --padding-bottom: 52px !important; }
     .bhfarm-details-section { padding: 58px 18px; }
     .bhfarm-details-heading { margin-bottom: 26px; }
     .bhfarm-details-grid { grid-template-columns: 1fr; margin-bottom: 28px; }
