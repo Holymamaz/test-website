@@ -13,6 +13,7 @@ interface Props {
 
 const { lang = "th" } = Astro.props;
 const isEnglish = lang === "en";
+const courseSiteUrl = "https://course.bh-farm.com";
 
 const googleMapsEmbedMarkup = `<iframe class="bhfarm-map-iframe" title="แผนที่สวนนกฟาร์มม้า BH FARM" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3862.280987190127!2d99.78955607413025!3d14.52591348595141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e3c948ec0f04e9%3A0x8561f76b09069e30!2z4Liq4Lin4LiZ4LiZ4LiB4Lif4Liy4Lij4LmM4Lih4Lih4LmJ4LiyIEJIIEZBUk0!5e0!3m2!1sen!2sth!4v1796114385469!5m2!1sen!2sth" width="600" height="450" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 const heroSlides = [
@@ -209,6 +210,13 @@ fbq('track', 'ViewContent');
 </script>`;
 const metaPixelNoscript = `<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${metaPixelId}&amp;ev=PageView&amp;noscript=1" /></noscript>`;
 const lineBookingUrl = "https://page.line.me/190hhtvh?oat_content=url&openQrModal=true";
+const removeDivElementById = (html: string, id: string) => {
+  const openingTag = new RegExp(`<div\\b(?=[^>]*\\bid=${id}(?:\\s|>))[^>]*>`, "i").exec(html);
+  if (!openingTag) return html;
+  const closingSentinel = html.indexOf("<script></script>", openingTag.index);
+  if (closingSentinel < 0) throw new Error(`Could not find the end of #${id}.`);
+  return html.slice(0, openingTag.index) + html.slice(closingSentinel);
+};
 const setElementorButtonHref = (html: string, widgetId: string, destination: string) => {
   const markerIndex = html.indexOf(`data-id=${widgetId}`);
   const anchorStart = html.indexOf("<a ", markerIndex);
@@ -219,8 +227,13 @@ const setElementorButtonHref = (html: string, widgetId: string, destination: str
   }
   return html.slice(0, hrefStart) + `href="${destination.replace(/&/g, "&amp;")}"` + html.slice(hrefStart + "href=#".length);
 };
-const snapshotForPage = snapshot
+const snapshotForPage = removeDivElementById(snapshot, "showcase-cta-entry-root")
   .replace(/<link\b(?=[^>]*\brel=["']?(?:shortcut\s+)?icon\b)[^>]*>/gi, "")
+  .replace(/<!--\s*Page saved with SingleFile[\s\S]*?-->/i, "")
+  .replace(/<script\b(?=[^>]*\btype=["']?application\/ld\+json\b)[^>]*>[\s\S]*?<\/script>/gi, "")
+  .replace(/<meta\b(?=[^>]*\bproperty=["']?(?:og:|article:))[^>]*>/gi, "")
+  .replace(/<meta\b(?=[^>]*\bname=["']?generator\b)[^>]*>/gi, "")
+  .replace(/<link\b[^>]*websitedemos\.net[^>]*>/gi, "")
   .replace("img-src 'self' data:;", "img-src 'self' data: https://www.facebook.com;")
   .replace("script-src 'unsafe-inline' data:;", "script-src 'unsafe-inline' data: https://connect.facebook.net;")
   .replace("media-src 'self' data:;", "media-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net;")
@@ -1257,7 +1270,21 @@ const localizeEnglish = (html: string) => {
     .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/gi, "")
     .replace(/<link\b(?=[^>]*\brel=["']?canonical["']?)[^>]*>/gi, "");
   const description = "Join BH FARM in Kanchanaburi for a practical fish farming course covering pond design, water quality, feeding, fish health, and farm management.";
-  const localeLinks = `<meta name="description" content="${description}" /><link rel="canonical" href="/en/" /><link rel="alternate" hreflang="th-TH" href="/" /><link rel="alternate" hreflang="en" href="/en/" /><link rel="alternate" hreflang="x-default" href="/" />`;
+  const localeLinks = `<meta name="description" content="${description}" />
+<link rel="canonical" href="${courseSiteUrl}/en/" />
+<link rel="alternate" hreflang="th-TH" href="${courseSiteUrl}/" />
+<link rel="alternate" hreflang="en" href="${courseSiteUrl}/en/" />
+<link rel="alternate" hreflang="x-default" href="${courseSiteUrl}/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BH FARM Aquaculture Course" />
+<meta property="og:title" content="Practical Fish Farming Course | BH FARM" />
+<meta property="og:description" content="${description}" />
+<meta property="og:url" content="${courseSiteUrl}/en/" />
+<meta property="og:image" content="${courseSiteUrl}/hero/hero-bh-farm-training-pond.webp" />
+<meta property="og:image:alt" content="BH FARM practical fish farming course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta name="twitter:card" content="summary_large_image" />`;
   return translated.replace("</head>", `${localeLinks}</head>`);
 };
 const localizeThai = (html: string) => {
@@ -1267,9 +1294,28 @@ const localizeThai = (html: string) => {
     .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/gi, "")
     .replace(/<link\b(?=[^>]*\brel=["']?canonical["']?)[^>]*>/gi, "");
   const description = "เรียนรู้การเลี้ยงปลาเชิงปฏิบัติจากฟาร์มจริงกับ BH FARM ตั้งแต่วางแผน ออกแบบบ่อ จัดการคุณภาพน้ำ ไปจนถึงการดูแลฟาร์มปลา";
-  const localeLinks = `<meta name="description" content="${description}" /><link rel="canonical" href="/" /><link rel="alternate" hreflang="th-TH" href="/" /><link rel="alternate" hreflang="en" href="/en/" /><link rel="alternate" hreflang="x-default" href="/" />`;
+  const localeLinks = `<meta name="description" content="${description}" />
+<link rel="canonical" href="${courseSiteUrl}/" />
+<link rel="alternate" hreflang="th-TH" href="${courseSiteUrl}/" />
+<link rel="alternate" hreflang="en" href="${courseSiteUrl}/en/" />
+<link rel="alternate" hreflang="x-default" href="${courseSiteUrl}/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BH FARM Aquaculture Course" />
+<meta property="og:title" content="อบรมการเลี้ยงปลาเชิงปฏิบัติ | BH FARM" />
+<meta property="og:description" content="${description}" />
+<meta property="og:url" content="${courseSiteUrl}/" />
+<meta property="og:image" content="${courseSiteUrl}/hero/hero-bh-farm-training-pond.webp" />
+<meta property="og:image:alt" content="อบรมการเลี้ยงปลาเชิงปฏิบัติที่ BH FARM" />
+<meta property="og:locale" content="th_TH" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />`;
   return thai.replace("</head>", `${localeLinks}</head>`);
 };
 const localizedPage = isEnglish ? localizeEnglish(pageWithFooter) : localizeThai(pageWithFooter);
+const cleanLocalizedPage = removeDivElementById(localizedPage, "showcase-cta-entry-root")
+  .replace(/<!--\s*Page saved with SingleFile[\s\S]*?-->/i, "")
+  .replace(/<script\b(?=[^>]*\btype=["']?application\/ld\+json\b)[^>]*>[\s\S]*?<\/script>/gi, "")
+  .replace(/<meta\b(?=[^>]*\bname=["']?generator\b)[^>]*>/gi, "")
+  .replace(/<link\b[^>]*websitedemos\.net[^>]*>/gi, "");
 ---
-<Fragment set:html={localizedPage} />
+<Fragment set:html={cleanLocalizedPage} />
