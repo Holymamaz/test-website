@@ -196,6 +196,8 @@ const faviconMarkup = `<link rel="icon" type="image/x-icon" href="/favicon.ico" 
 <meta name="theme-color" content="#0B3558" />`;
 const metaPixelId = "1707885557361357";
 const metaPixelScript = `<script>
+if (!window.__bhfarmMetaPixelInitialized) {
+window.__bhfarmMetaPixelInitialized = true;
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -206,7 +208,46 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${metaPixelId}');
 fbq('track', 'PageView');
-fbq('track', 'ViewContent');
+}
+</script>`;
+const courseContentPaths = new Set(["/", "/en", "/en/"]);
+const metaPixelViewContentScript = courseContentPaths.has(Astro.url.pathname)
+  ? `<script id="bhfarm-meta-pixel-view-content">
+if (typeof window.fbq === "function") {
+  window.fbq("track", "ViewContent", {
+    content_name: "BH FARM Aquaculture Course",
+    content_type: "course"
+  });
+}
+</script>`
+  : "";
+const metaPixelLineClickScript = `<script id="bhfarm-meta-pixel-line-clicks">
+(() => {
+  const linkLocations = [
+    { selector: ".bhfarm-course-nav__booking, .bhfarm-course-menu__booking", location: "header_navigation" },
+    { selector: ".bhfarm-course-header__contact", location: "header_line_contact" },
+    { selector: "#post-4 .elementor-element-7ba1da6 a.elementor-button", location: "hero" },
+    { selector: "#post-4 .elementor-element-a63cbf6 a.elementor-button", location: "course_content" },
+    { selector: ".bhfarm-contact-button", location: "contact" },
+    { selector: ".bhfarm-footer-contact a", location: "footer" }
+  ];
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    if (!(link instanceof HTMLAnchorElement)) return;
+
+    const destination = new URL(link.href);
+    const isLineOaDestination =
+      (destination.hostname === "page.line.me" && destination.pathname === "/190hhtvh") ||
+      (destination.hostname === "lin.ee" && destination.pathname === "/rRurdV8");
+    if (!isLineOaDestination || typeof window.fbq !== "function") return;
+
+    const match = linkLocations.find(({ selector }) => link.matches(selector));
+    if (!match) return;
+    window.fbq("trackCustom", "LineOA_Click", { button_location: match.location });
+  });
+})();
 </script>`;
 const metaPixelNoscript = `<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${metaPixelId}&amp;ev=PageView&amp;noscript=1" /></noscript>`;
 const lineBookingUrl = "https://page.line.me/190hhtvh?oat_content=url&openQrModal=true";
@@ -237,7 +278,7 @@ const snapshotForPage = removeDivElementById(snapshot, "showcase-cta-entry-root"
   .replace("img-src 'self' data:;", "img-src 'self' data: https://www.facebook.com;")
   .replace("script-src 'unsafe-inline' data:;", "script-src 'unsafe-inline' data: https://connect.facebook.net;")
   .replace("media-src 'self' data:;", "media-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net;")
-  .replace("</head>", `${faviconMarkup}${metaPixelScript}</head>`)
+  .replace("</head>", `${faviconMarkup}${metaPixelScript}${metaPixelViewContentScript}</head>`)
   .replace(/<body\b[^>]*>/i, (opening) => `${opening}${metaPixelNoscript}`);
 const snapshotWithCtas = setElementorButtonHref(
   setElementorButtonHref(
@@ -1316,6 +1357,7 @@ const cleanLocalizedPage = removeDivElementById(localizedPage, "showcase-cta-ent
   .replace(/<!--\s*Page saved with SingleFile[\s\S]*?-->/i, "")
   .replace(/<script\b(?=[^>]*\btype=["']?application\/ld\+json\b)[^>]*>[\s\S]*?<\/script>/gi, "")
   .replace(/<meta\b(?=[^>]*\bname=["']?generator\b)[^>]*>/gi, "")
-  .replace(/<link\b[^>]*websitedemos\.net[^>]*>/gi, "");
+  .replace(/<link\b[^>]*websitedemos\.net[^>]*>/gi, "")
+  + metaPixelLineClickScript;
 ---
 <Fragment set:html={cleanLocalizedPage} />
